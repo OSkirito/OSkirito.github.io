@@ -1,0 +1,37 @@
+{
+  "name": "three",
+  "version": "0.170.0",
+  "license": "MIT",
+  "source": "https://registry.npmjs.org/three/-/three-0.170.0.tgz",
+  "thirdParty": {
+    "fflate": {
+      "version": "0.8.2",
+      "license": "MIT",
+      "licenseFile": "FFLATE-LICENSE.txt"
+    }
+  },
+  "addons": [
+    "controls/OrbitControls.js",
+    "controls/TransformControls.js",
+    "curves/NURBSCurve.js",
+    "curves/NURBSUtils.js",
+    "environments/RoomEnvironment.js",
+    "libs/fflate.module.js",
+    "loaders/DDSLoader.js",
+    "loaders/FBXLoader.js",
+    "loaders/MTLLoader.js",
+    "loaders/OBJLoader.js",
+    "loaders/RGBELoader.js",
+    "loaders/TGALoader.js",
+    "postprocessing/EffectComposer.js",
+    "postprocessing/MaskPass.js",
+    "postprocessing/OutlinePass.js",
+    "postprocessing/OutputPass.js",
+    "postprocessing/Pass.js",
+    "postprocessing/RenderPass.js",
+    "postprocessing/ShaderPass.js",
+    "shaders/CopyShader.js",
+    "shaders/OutputShader.js",
+    "utils/SkeletonUtils.js"
+  ]
+}

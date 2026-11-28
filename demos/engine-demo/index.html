@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="在浏览器中检查 PBR 材质、HDR 光照、模型和关键帧动画。">
+  <title>Render Inspector · 浏览器引擎 Demo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%235de1cc' d='M20 3 37 33H3Z'/%3E%3Cpath fill='%23101c23' d='m20 12 9 16H11Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="app-header">
+      <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 37 33H3Z"/><path class="brand-cut" d="m20 12 9 16H11Z"/></svg><div><h1>Render Inspector</h1><span>场景 · 材质 · 光照 · 动画</span></div></div>
+      <div class="header-tools"><span class="version-badge">WEBGL 2</span><button id="capture-image" title="保存当前视口图片">保存画面</button><button id="help-open">使用说明 <span class="key">?</span></button></div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport-panel" aria-label="渲染视口">
+        <div class="viewport-toolbar">
+          <label class="layer-field"><span>渲染效果</span><select id="render-layer" aria-label="渲染效果"><option value="final">最终画面 · PBR</option><option value="hdr">HDR 亮度</option><option value="diffuse">直接漫反射</option><option value="specular">直接高光</option><option value="ambient">环境光</option><option value="position">世界位置</option><option value="normal">世界法线</option><option value="baseColor">基础颜色</option><option value="metallic">金属度</option><option value="roughness">粗糙度</option><option value="ao">材质 AO</option><option value="depth">线性深度</option><option value="wireframe">线框</option></select></label>
+          <div class="transform-tools" aria-label="变换模式"><button class="mode active" data-mode="translate" title="位移 [1]">移动 <span class="key">1</span></button><button class="mode" data-mode="rotate" title="旋转 [2]">旋转 <span class="key">2</span></button><button class="mode" data-mode="scale" title="缩放 [3]">缩放 <span class="key">3</span></button><button id="gizmo-toggle" aria-pressed="true" title="显示/隐藏操纵器 [G]">枢轴 <span class="key">G</span></button></div>
+          <div class="view-actions"><button id="focus-scene" title="聚焦选中物体或整个场景 [F]">聚焦</button><button id="viewport-fullscreen" title="全屏视口">⛶</button></div>
+        </div>
+        <div id="viewport-wrap" class="viewport-wrap">
+          <canvas id="viewport" tabindex="0" aria-label="三维场景，点击选择物体，右键旋转，中键平移，滚轮缩放"></canvas>
+          <div class="viewport-tag"><span class="live-dot"></span><span id="view-label">PBR / 最终画面</span></div>
+          <div id="selection-tag" class="selection-tag">点击模型进行检查</div>
+          <div id="drop-hint" class="drop-hint" hidden>松开以导入模型，或赋予拖拽的材质</div>
+          <div id="boot" class="boot"><div class="spinner"></div><strong id="boot-title">正在准备渲染器</strong><p id="boot-detail">初始化 WebGL 2 与场景资源…</p></div>
+        </div>
+        <div class="viewport-footer"><span>左键选择 / 拖动枢轴 <i>·</i> 右键环绕 <i>·</i> 中键平移 <i>·</i> 滚轮缩放</span><span id="render-stats">—</span></div>
+      </section>
+
+      <aside class="inspector" aria-label="场景检查器">
+        <nav class="tabs" aria-label="检查器页签"><button data-tab="scene" class="active" aria-selected="true">场景</button><button data-tab="materials" aria-selected="false">材质</button><button data-tab="lights" aria-selected="false">灯光</button><button data-tab="sky" aria-selected="false">天空</button><button data-tab="shader" aria-selected="false">Shader</button></nav>
+        <section id="tab-scene" class="tab-panel">
+          <div class="panel-heading"><h2>场景对象</h2><span id="object-count" class="muted">0 个</span></div>
+          <div class="create-row"><select id="primitive-kind" aria-label="基础几何体"><option value="cube">立方体</option><option value="sphere">球体</option><option value="plane">平面</option><option value="cylinder">圆柱</option><option value="cone">圆锥</option><option value="torus">圆环</option></select><button id="create-primitive" class="accent">＋ 创建</button></div>
+          <div class="button-row"><button id="import-model">导入 OBJ / FBX</button><button id="import-folder" title="选择包含模型、MTL 和纹理的完整文件夹">导入文件夹</button></div>
+          <p class="field-note">OBJ 可同时选择 MTL 与贴图。双击列表名称直接改名。</p>
+          <div id="scene-tree" class="scene-tree" role="listbox" aria-label="物体和灯光"></div>
+          <div class="panel-divider"></div>
+          <div id="object-inspector" class="properties"><div class="empty-state">选择一个模型，调整它的变换和材质。</div></div>
+        </section>
+        <section id="tab-materials" class="tab-panel" hidden><div class="panel-heading"><h2>PBR 材质</h2><button id="new-material" class="small accent">＋ 新建</button></div><div id="material-inspector"></div></section>
+        <section id="tab-lights" class="tab-panel" hidden><div class="panel-heading"><h2>场景灯光</h2><span class="muted">实时预览</span></div><div class="create-row"><select id="light-type" aria-label="灯光类型"><option value="point">点光源</option><option value="directional">方向光</option><option value="spot">聚光灯</option></select><button id="create-light" class="accent">＋ 添加</button></div><div id="light-inspector"></div></section>
+        <section id="tab-sky" class="tab-panel" hidden><div class="panel-heading"><h2>天空与显示</h2><span class="muted">HDR / IBL</span></div><div id="sky-inspector"></div></section>
+        <section id="tab-shader" class="tab-panel" hidden>
+          <div class="panel-heading"><h2>材质 Shader 接口</h2><span class="muted">GLSL ES</span></div>
+          <p class="field-note">为当前材质修改基础色，后续继续进行 PBR 光照。代码在你的浏览器中编译。</p>
+          <label class="field">目标材质<select id="shader-material" aria-label="Shader 目标材质"></select></label>
+          <label class="field">示例<select id="shader-preset"><option value="original">原始颜色</option><option value="stripes">动态条纹</option><option value="pulse">呼吸高光色</option></select></label>
+          <textarea id="shader-code" class="shader-editor" spellcheck="false" aria-label="GLSL 材质函数"></textarea>
+          <div class="button-row"><button id="shader-apply" class="accent">编译并应用</button><button id="shader-reset">恢复默认</button><button id="shader-file-open">加载 .glsl</button></div>
+          <pre id="shader-log" class="shader-log" hidden></pre>
+          <p class="field-note">函数接口：<code>vec3 userSurface(vec3 color, vec2 uv, float time)</code>。返回线性 RGB；<code>time</code> 的单位为秒。桌面 GLSL 330 / HLSL 需要改写为这里的接口。</p>
+        </section>
+      </aside>
+    </main>
+
+    <section class="timeline-panel" aria-label="关键帧时间轴">
+      <div class="timeline-toolbar"><div class="playback"><button id="play-toggle" class="accent" title="播放/暂停 [Space]">▶ 播放</button><button id="stop-playback">■ 停止</button><label class="check"><input id="loop-playback" type="checkbox" checked>循环</label></div><div class="time-controls"><label>时长 <input id="animation-duration" type="number" min="0.1" max="120" step="0.1" value="4" aria-label="动画时长"> s</label><button id="set-keyframe">＋ 记录帧 <span class="key">Enter</span></button><button id="delete-keyframe">删除帧</button><button id="export-animation" title="导出关键帧数据">导出动画</button></div><div class="history-tools"><button id="undo" title="撤销 [Ctrl+Z]" disabled>↶</button><button id="redo" title="重做 [Ctrl+Y]" disabled>↷</button><span id="time-display">0.000 / 4.000 s</span></div></div>
+      <div class="timeline-track"><input id="playhead" type="range" min="0" max="4" step="0.001" value="0" aria-label="动画时间"><div id="key-ruler" class="key-ruler" aria-label="选中模型的关键帧"></div></div>
+      <div class="timeline-caption"><span id="animation-selection">选择模型以记录位移、旋转和缩放</span><span>调整姿态 → Enter 记录当前帧</span></div>
+    </section>
+    <footer class="status-bar"><span id="status" role="status" aria-live="polite">正在初始化…</span><span class="local-badge"><span class="live-dot"></span>文件在本地处理</span></footer>
+  </div>
+
+  <input id="model-files" type="file" multiple accept=".obj,.fbx,.mtl,.png,.jpg,.jpeg,.webp,.bmp,.gif,.tga,.dds" hidden>
+  <input id="model-folder" type="file" webkitdirectory multiple hidden>
+  <input id="texture-file" type="file" accept=".png,.jpg,.jpeg,.webp,.bmp,.gif,.tga,.dds" hidden>
+  <input id="hdr-file" type="file" accept=".hdr" hidden>
+  <input id="shader-file" type="file" accept=".glsl,.frag,.fs,.txt" hidden>
+
+  <dialog id="help-dialog"><div class="dialog-heading"><div><span class="eyebrow">RENDER INSPECTOR / WEB</span><h2>从一束光开始，检查你的场景。</h2></div><button id="help-close" aria-label="关闭说明">✕</button></div><p>这是可部署到 Hexo 的浏览器场景检查器。所有运行依赖已放在本目录，不需要后台服务。</p><div class="help-grid"><section><h3>操作</h3><p>左键选择，右键环绕，中键平移，滚轮缩放。选中后按 1 / 2 / 3 切换位移、旋转、缩放，G 隐藏或显示枢轴，F 聚焦。</p><p>双击列表改名，Delete 删除；Ctrl+Z 撤销，Ctrl+Y 或 Ctrl+Shift+Z 重做。</p></section><section><h3>制作动画</h3><p>选择物体，定位时间，调整姿态，再按 Enter 或 K 记录关键帧。至少设置两个姿态后播放。位置、缩放线性插值，旋转用四元数插值。</p></section><section><h3>导入资源</h3><p>选择 OBJ、MTL 和对应图片，或导入完整模型文件夹；支持 FBX 静态网格。材质块可直接拖到场景模型。HDR 请使用等距柱状 Radiance .hdr 全景图。</p></section><section><h3>浏览器与桌面版</h3><p>浏览器版使用 Three.js / WebGL 2 的 PBR 流程。渲染分层用于检查材质和光照，不是桌面程序 G-buffer 的逐像素复制；桌面 Shader 与骨骼动画不直接迁移。</p></section></div><p class="field-note">使用较新的 Chrome、Edge 或 Firefox，并开启硬件加速。手机可双指缩放与平移；复杂模型和大 HDR 更适合电脑查看。</p></dialog>
+  <script type="module">import('./app.js').catch(error=>{document.querySelector('#boot-title').textContent='无法启动浏览器 Demo';document.querySelector('#boot-detail').textContent=location.protocol==='file:'?'请通过 HTTP 打开：在项目根目录运行 python -m http.server 8080 --directory src/demo/web，然后访问 http://localhost:8080/':error.message;document.querySelector('.spinner')?.remove();console.error(error);});</script>
+</body>
+</html>

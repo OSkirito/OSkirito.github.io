@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.4.2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"example.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="这个示例把场景检查、PBR 材质、灯光与关键帧动画放到了浏览器中，可以直接交互操作。 在独立页面打开 Demo，获得更大的操作空间 支持 WebGL 2 的现代浏览器即可使用。模型、贴图和 HDR 由浏览器在本地读取，不需要上传到博客服务器。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="44-一个PBR引擎Demo">
+<meta property="og:url" content="http://example.com/pbr-engine-demo/index.html">
+<meta property="og:site_name" content="OS&#39;s Blog">
+<meta property="og:description" content="这个示例把场景检查、PBR 材质、灯光与关键帧动画放到了浏览器中，可以直接交互操作。 在独立页面打开 Demo，获得更大的操作空间 支持 WebGL 2 的现代浏览器即可使用。模型、贴图和 HDR 由浏览器在本地读取，不需要上传到博客服务器。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-27T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-28T06:43:45.870Z">
+<meta property="article:author" content="OSkirito">
+<meta property="article:tag" content="图形学">
+<meta property="article:tag" content="PBR">
+<meta property="article:tag" content="WebGL">
+<meta property="article:tag" content="Three.js">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="http://example.com/pbr-engine-demo/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>44-一个PBR引擎Demo | OS's Blog</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">OS's Blog</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/home/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">32</span></a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">66</span></a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://example.com/pbr-engine-demo/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/head_image.png">
+      <meta itemprop="name" content="OSkirito">
+      <meta itemprop="description" content="CG技术的记录与分享">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="OS's Blog">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          44-一个PBR引擎Demo
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-11-28 00:00:00 / 修改时间：14:43:45" itemprop="dateCreated datePublished" datetime="2026-11-28T00:00:00+08:00">2026-11-28</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p>这个示例把场景检查、PBR 材质、灯光与关键帧动画放到了浏览器中，可以直接交互操作。</p>
+<p><strong><a href="/demos/engine-demo/">在独立页面打开 Demo，获得更大的操作空间</a></strong></p>
+<p>支持 WebGL 2 的现代浏览器即可使用。模型、贴图和 HDR 由浏览器在本地读取，不需要上传到博客服务器。</p>
+<span id="more"></span>
+
+<h2 id="在线体验"><a href="#在线体验" class="headerlink" title="在线体验"></a>在线体验</h2>
+<iframe
+  src="/demos/engine-demo/"
+  title="PBR 场景检查器与关键帧动画 Demo"
+  style="display:block;width:100%;height:900px;border:1px solid #263541;border-radius:8px;"
+  loading="lazy"
+  allow="fullscreen"
+  allowfullscreen>
+</iframe>
+
+
+<p>文章中的区域较窄时，检查器会自动排列到视口下方，可在演示区域内滚动。使用电脑时推荐点击上面的独立页面链接。</p>
+<h2 id="可以尝试的功能"><a href="#可以尝试的功能" class="headerlink" title="可以尝试的功能"></a>可以尝试的功能</h2><ul>
+<li>创建球体、立方体、平面、圆柱、圆锥与圆环。</li>
+<li>导入 OBJ、FBX，并选择对应的 MTL、图片，或导入完整文件夹。</li>
+<li>创建 PBR 材质，调整基础颜色、金属度、粗糙度、AO 及贴图，将材质块拖到模型表面。</li>
+<li>创建和调整点光源、方向光与聚光灯，使用视口线框查看位置与范围。</li>
+<li>加载 Radiance <code>.hdr</code> 全景图，调整天空强度、方向与背景显示。</li>
+<li>选择物体，使用枢轴进行位移、旋转和缩放，双击列表名称改名，撤销或重做编辑。</li>
+<li>切换最终画面、法线、基础色、光照、深度及线框等 13 种检查视图。</li>
+<li>记录物体关键帧，播放动画；在 Shader 页使用 GLSL ES 材质函数改变表面颜色。</li>
+</ul>
+<h2 id="操作方式"><a href="#操作方式" class="headerlink" title="操作方式"></a>操作方式</h2><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>鼠标或快捷键</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>选择物体、灯光或枢轴</td>
+<td>鼠标左键</td>
+</tr>
+<tr>
+<td>环绕、平移、缩放摄像机</td>
+<td>右键拖动、中键拖动、滚轮</td>
+</tr>
+<tr>
+<td>切换位移、旋转、缩放</td>
+<td><code>1</code>、<code>2</code>、<code>3</code></td>
+</tr>
+<tr>
+<td>显示或隐藏枢轴</td>
+<td><code>G</code></td>
+</tr>
+<tr>
+<td>聚焦当前选择</td>
+<td><code>F</code></td>
+</tr>
+<tr>
+<td>删除当前选择</td>
+<td><code>Delete</code></td>
+</tr>
+<tr>
+<td>记录当前姿态关键帧</td>
+<td><code>Enter</code> 或 <code>K</code></td>
+</tr>
+<tr>
+<td>播放或暂停</td>
+<td><code>Space</code></td>
+</tr>
+<tr>
+<td>撤销、重做</td>
+<td><code>Ctrl+Z</code>、<code>Ctrl+Y</code> / <code>Ctrl+Shift+Z</code></td>
+</tr>
+</tbody></table>
+<p>先选择物体，再定位时间、调整姿态，最后记录关键帧。默认陶瓷球已经设置了示例动画，可以直接播放。</p>
+<h2 id="浏览器版说明"><a href="#浏览器版说明" class="headerlink" title="浏览器版说明"></a>浏览器版说明</h2><p>本示例使用 Three.js 与 WebGL 2 的浏览器渲染流程。检查视图用于观察材质和光照，并非桌面 C++ 版本 G-buffer 的逐像素复制。桌面 GLSL 330 / HLSL 需要改写为页面提供的 GLSL ES 材质函数，FBX 以静态姿态导入，编辑器关键帧作用于整个物体。</p>
+<p>场景修改保留在当前页面内，刷新或关闭后会重置。导出动画保存的是关键帧数据，不包含模型与贴图。复杂模型和大 HDR 需要更多内存，建议先使用较小的素材体验。</p>
+
+    </div>
+
+    
+    
+    
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>本文作者： </strong>OSkirito
+  </li>
+  <li class="post-copyright-link">
+    <strong>本文链接：</strong>
+    <a href="http://example.com/pbr-engine-demo/" title="44-一个PBR引擎Demo">http://example.com/pbr-engine-demo/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" rel="tag"># 图形学</a>
+              <a href="/tags/PBR/" rel="tag"># PBR</a>
+              <a href="/tags/WebGL/" rel="tag"># WebGL</a>
+              <a href="/tags/Three-js/" rel="tag"># Three.js</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/2026/07/30/43-%E5%9F%BA%E7%A1%80%E7%9A%84pbr%E6%B8%B2%E6%9F%93%E5%BC%95%E6%93%8E%E7%A4%BA%E4%BE%8B/" rel="prev" title="43-基础的pbr渲染引擎示例">
+      <i class="fa fa-chevron-left"></i> 43-基础的pbr渲染引擎示例
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C"><span class="nav-number">1.</span> <span class="nav-text">在线体验</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%AF%E4%BB%A5%E5%B0%9D%E8%AF%95%E7%9A%84%E5%8A%9F%E8%83%BD"><span class="nav-number">2.</span> <span class="nav-text">可以尝试的功能</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%93%8D%E4%BD%9C%E6%96%B9%E5%BC%8F"><span class="nav-number">3.</span> <span class="nav-text">操作方式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B5%8F%E8%A7%88%E5%99%A8%E7%89%88%E8%AF%B4%E6%98%8E"><span class="nav-number">4.</span> <span class="nav-text">浏览器版说明</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="OSkirito"
+      src="/images/head_image.png">
+  <p class="site-author-name" itemprop="name">OSkirito</p>
+  <div class="site-description" itemprop="description">CG技术的记录与分享</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">66</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">32</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/oskirito" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oskirito" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 2023 – 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">OSkirito</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/pisces.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>

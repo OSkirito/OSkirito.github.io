@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "generator": "shadertoy-gallery/build_gallery.py",
+  "generatedAt": "2026-11-28T07:26:37.905251+00:00",
+  "originalTreeSha256": "27f40a0e2970d0574ebbc9ddb94c6eb7761a4f9bad0b99d4c55a9a54b7caf7d9",
+  "exampleCount": 8,
+  "excludedIds": [
+    "005",
+    "010"
+  ],
+  "examples": [
+    {
+      "id": "001",
+      "page": "001",
+      "available": true,
+      "sourceDir": "src/shadertoy_001",
+      "shaderBase": "./examples/001/shader/",
+      "shaders": [
+        "fragment.glsl",
+        "vertex.glsl"
+      ],
+      "sourceUrl": null,
+      "sourceFiles": [
+        {
+          "path": "src/shadertoy_001/shader/fragment.glsl",
+          "file": "shader/fragment.glsl",
+          "size": 8089,
+          "sha256": "b8912884cb5ec3f00f79373bc05813747c3763b0e42eb529eee5340bc28e370a"
+        },
+        {
+          "path": "src/shadertoy_001/shader/vertex.glsl",
+          "file": "shader/vertex.glsl",
+          "size": 200,
+          "sha256": "be2e5199fdbf269d135629196e59604a4a8c012b4fa759c1d744f6a05d6ddff0"
+        }
+      ]
+    },
+    {
+      "id": "002",
+      "page": "002",
+      "available": true,
+      "sourceDir": "src/shadertoy_002",
+      "shaderBase": "./examples/002/shader/",
+      "shaders": [
+        "fragment.glsl",
+        "vertex.glsl"
+      ],
+      "sourceUrl": null,
+      "sourceFiles": [
+        {
+          "path": "src/shadertoy_002/shader/fragment.glsl",
+          "file": "shader/fragment.glsl",
+          "size": 964,
+          "sha256": "062287f9dce7dd46f89d4cfaaed08499cea696f4e84fb5996f3aba5abdbf6cdc"
+        },
+        {
+          "path": "src/shadertoy_002/shader/vertex.glsl",
+          "file": "shader/vertex.glsl",
+          "size": 200,
+          "sha256": "be2e5199fdbf269d135629196e59604a4a8c012b4fa759c1d744f6a05d6ddff0"
+        }
+      ]
+    },
+    {
+      "id": "003",
+      "page": "003",
+      "available": true,
+      "sourceDir": "src/shadertoy_003",
+      "shaderBase": "./examples/003/shader/",
+      "shaders": [
+        "fragment.glsl",
+        "vertex.glsl"
+      ],
+      "sourceUrl": null,
+      "sourceFiles": [
+        {
+          "path": "src/shadertoy_003/shader/fragment.glsl",
+          "file": "shader/fragment.glsl",
+          "size": 5877,
+          "sha256": "2790d42a2a848db9c58f5dfe5a56d0d8557e00834df304e9a22c550f55d332ea"
+        },
+        {
+          "path": "src/shadertoy_003/shader/vertex.glsl",
+          "file": "shader/vertex.glsl",
+          "size": 200,
+          "sha256": "be2e5199fdbf269d135629196e59604a4a8c012b4fa759c1d744f6a05d6ddff0"
+        }
+      ]
+    },
+    {
+      "id": "004",
+      "page": "004",
+      "available": true,
+      "sourceDir": "src/shadertoy_004",
+      "shaderBase": "./examples/004/shader/",
+      "shaders": [
+        "BufferA.glsl",
+        "BufferB.glsl",
+        "fragment.glsl",
+        "vertex.glsl"
+      ],
+      "sourceUrl": null,
+      "sourceFiles": [
+        {
+          "path": "src/shadertoy_004/shader/BufferA.glsl",
+          "file": "shader/BufferA.glsl",
+          "size": 1445,
+          "sha256": "0a9838b6a55f0a6476098d2078ef529c745ab8f6fcf96241475866faf887ac86"
+        },
+        {
+          "path": "src/shadertoy_004/shader/BufferB.glsl",
+          "file": "shader/BufferB.glsl",
+          "size": 1400,
+          "sha256": "8af56da3c2c81037e621fce67c137b40040690fddcafb173a150f6fd1a5ad0c5"
+        },
+        {
+          "path": "src/shadertoy_004/shader/fragment.glsl",
+          "file": "shader/fragment.glsl",
+          "size": 2172,
+          "sha256": "2d0a608a62a6ffd57d979ed64aa710d0096b4c2def8afcba383df82b14610d8a"
+        },
+        {
+          "path": "src/shadertoy_004/shader/vertex.glsl",
+          "file": "shader/vertex.glsl",
+          "size": 200,
+          "sha256": "be2e5199fdbf269d135629196e59604a4a8c012b4fa759c1d744f6a05d6ddff0"
+        }
+      ]
+    },
+    {
+      "id": "006",
+      "page": "005",
+      "available": true,
+      "sourceDir": "src/shadertoy_006",
+      "shaderBase": "./examples/006/shader/",
+      "shaders": [
+        "fragment.glsl",
+        "vertex.glsl"
+      ],
+      "sourceUrl": "https://iquilezles.org/articles/distfunctions",
+      "sourceFiles": [
+        {
+          "path": "src/shadertoy_006/shader/fragment.glsl",
+          "file": "shader/fragment.glsl",
+          "size": 19830,
+          "sha256": "996f48d2d2a18474ef7244c4405f3baa147a0d710ce65d08f3965d4698189192"
+        },
+        {
+          "path": "src/shadertoy_006/shader/vertex.glsl",
+          "file": "shader/vertex.glsl",
+          "size": 200,
+          "sha256": "be2e5199fdbf269d135629196e59604a4a8c012b4fa759c1d744f6a05d6ddff0"
+        }
+      ]
+    },
+    {
+      "id": "007",
+      "page": "006",
+      "available": true,
+      "sourceDir": "src/shadertoy_007",
+      "shaderBase": "./examples/007/shader/",
+      "shaders": [
+        "BufferA.glsl",
+        "Common.glsl",
+        "CubeA.glsl",
+        "fragment.glsl",
+        "vertex.glsl",
+        "VolumeA.glsl"
+      ],
+      "sourceUrl": null,
+      "sourceFiles": [
+        {
+          "path": "src/shadertoy_007/shader/BufferA.glsl",
+          "file": "shader/BufferA.glsl",
+          "size": 1530,
+          "sha256": "b308fdb9f61671d4f1a22577b09a04047d26d012b38b9dd58d9746881de99b48"
+        },
+        {
+          "path": "src/shadertoy_007/shader/Common.glsl",
+          "file": "shader/Common.glsl",
+          "size": 5348,
+          "sha256": "59925234b60857fa58c9390b7de9994091751aa9afa3a85060c654c7660d32ec"
+        },
+        {
+          "path": "src/shadertoy_007/shader/CubeA.glsl",
+          "file": "shader/CubeA.glsl",
+          "size": 2001,
+          "sha256": "42c103bff2f48e24955f9157a4f660c07714c62fbbad293ada5d5be741cb4582"
+        },
+        {
+          "path": "src/shadertoy_007/shader/fragment.glsl",
+          "file": "shader/fragment.glsl",
+          "size": 15070,
+          "sha256": "380ce38ded2ff2781a89c7886dd7ea2465220dea630d06cea63e2901e655110a"
+        },
+        {
+          "path": "src/shadertoy_007/shader/vertex.glsl",
+          "file": "shader/vertex.glsl",
+          "size": 200,
+          "sha256": "be2e5199fdbf269d135629196e59604a4a8c012b4fa759c1d744f6a05d6ddff0"
+        },
+        {
+          "path": "src/shadertoy_007/shader/VolumeA.glsl",
+          "file": "shader/VolumeA.glsl",
+          "size": 1063,
+          "sha256": "51fb5b468fe143a2eb332cec55f3bac83d3e238d98048a8dcce42d0aea05f8df"
+        }
+      ]
+    },
+    {
+      "id": "008",
+      "page": "007",
+      "available": true,
+      "sourceDir": "src/shadertoy_008",
+      "shaderBase": "./examples/008/shader/",
+      "shaders": [
+        "BufferA.glsl",
+        "fragment.glsl",
+        "vertex.glsl"
+      ],
+      "sourceUrl": null,
+      "sourceFiles": [
+        {
+          "path": "src/shadertoy_008/shader/BufferA.glsl",
+          "file": "shader/BufferA.glsl",
+          "size": 62807,
+          "sha256": "0fc77b41ceee16f546c70e493c5d0672aeb24886fba5b25b2ba3f55c8da43c76"
+        },
+        {
+          "path": "src/shadertoy_008/shader/fragment.glsl",
+          "file": "shader/fragment.glsl",
+          "size": 1802,
+          "sha256": "030d6719365a1cd5f5b3600625d3d44a038be102c020b5e8931949726f856438"
+        },
+        {
+          "path": "src/shadertoy_008/shader/vertex.glsl",
+          "file": "shader/vertex.glsl",
+          "size": 530,
+          "sha256": "3e6402dd8319a2ae539816bd25e3e9facd404a0003697393da896c59b5292fcf"
+        }
+      ]
+    },
+    {
+      "id": "009",
+      "page": "008",
+      "available": true,
+      "sourceDir": "src/shadertoy_009",
+      "shaderBase": "./examples/009/shader/",
+      "shaders": [
+        "BufferA.glsl",
+        "depth.glsl",
+        "fragment.glsl",
+        "scene.glsl",
+        "scene.vert.glsl",
+        "vertex.glsl"
+      ],
+      "sourceUrl": null,
+      "sourceFiles": [
+        {
+          "path": "src/shadertoy_009/shader/BufferA.glsl",
+          "file": "shader/BufferA.glsl",
+          "size": 628,
+          "sha256": "42c0afeacee4ae6a838729d963e61a13c85b59be431a2d471f140e921606fde3"
+        },
+        {
+          "path": "src/shadertoy_009/shader/depth.glsl",
+          "file": "shader/depth.glsl",
+          "size": 35,
+          "sha256": "afd5a6895cf5d45ab964fb59633344629c90fe0b1d7386a0fd89f5e1503c3896"
+        },
+        {
+          "path": "src/shadertoy_009/shader/fragment.glsl",
+          "file": "shader/fragment.glsl",
+          "size": 822,
+          "sha256": "dc5b230493ea11e4bcfaf4ab24c054046315ce4f6d0bb1b6ac8249db566b12f6"
+        },
+        {
+          "path": "src/shadertoy_009/shader/scene.glsl",
+          "file": "shader/scene.glsl",
+          "size": 6015,
+          "sha256": "25131ca49662fadb3daa104e5813ba8b648bfcd5e4c66e23f40aadbc10126e20"
+        },
+        {
+          "path": "src/shadertoy_009/shader/scene.vert.glsl",
+          "file": "shader/scene.vert.glsl",
+          "size": 1698,
+          "sha256": "367b5e07c2c852792534766587935c6238993385b12771a534eeb050894d5a84"
+        },
+        {
+          "path": "src/shadertoy_009/shader/vertex.glsl",
+          "file": "shader/vertex.glsl",
+          "size": 183,
+          "sha256": "6e9e6a67830fa4f908ccf2c23d1735aba1f4b14c2052e70401eb3712e2704ec0"
+        }
+      ]
+    }
+  ]
+}

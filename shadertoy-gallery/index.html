@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 5.4.2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"example.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="在独立页面打开八个示例 每次只运行当前示例。网页使用独立的 WebGL 2 运行器和原样复制的 GLSL，原生工程中的十个目录及其中的 C++、着色器、说明与已有编译文件均未改动；构建工具仍逐文件校验原始十个目录的 SHA256。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="45-Shadertoy 8个示例集">
+<meta property="og:url" content="http://example.com/shadertoy-gallery/index.html">
+<meta property="og:site_name" content="OS&#39;s Blog">
+<meta property="og:description" content="在独立页面打开八个示例 每次只运行当前示例。网页使用独立的 WebGL 2 运行器和原样复制的 GLSL，原生工程中的十个目录及其中的 C++、着色器、说明与已有编译文件均未改动；构建工具仍逐文件校验原始十个目录的 SHA256。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-11-27T16:15:00.000Z">
+<meta property="article:modified_time" content="2026-11-28T07:35:03.142Z">
+<meta property="article:author" content="OSkirito">
+<meta property="article:tag" content="图形学">
+<meta property="article:tag" content="Shader">
+<meta property="article:tag" content="GLSL">
+<meta property="article:tag" content="WebGL">
+<meta property="article:tag" content="Shadertoy">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="http://example.com/shadertoy-gallery/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome : false,
+    isPost : true,
+    lang   : 'zh-CN'
+  };
+</script>
+
+  <title>45-Shadertoy 8个示例集 | OS's Blog</title>
+  
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container use-motion">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <span class="logo-line-before"><i></i></span>
+      <h1 class="site-title">OS's Blog</h1>
+      <span class="logo-line-after"><i></i></span>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+
+
+<nav class="site-nav">
+  <ul id="menu" class="main-menu menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/home/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">33</span></a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">67</span></a>
+
+  </li>
+  </ul>
+</nav>
+
+
+
+
+</div>
+    </header>
+
+    
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+
+          <div class="content post posts-expand">
+            
+
+    
+  
+  
+  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://example.com/shadertoy-gallery/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/head_image.png">
+      <meta itemprop="name" content="OSkirito">
+      <meta itemprop="description" content="CG技术的记录与分享">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="OS's Blog">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          45-Shadertoy 8个示例集
+        </h1>
+
+        <div class="post-meta">
+            <span class="post-meta-item">
+              <span class="post-meta-item-icon">
+                <i class="far fa-calendar"></i>
+              </span>
+              <span class="post-meta-item-text">发表于</span>
+              
+
+              <time title="创建时间：2026-11-28 00:15:00 / 修改时间：15:35:03" itemprop="dateCreated datePublished" datetime="2026-11-28T00:15:00+08:00">2026-11-28</time>
+            </span>
+
+          
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+        <p><strong><a href="/demos/shadertoy-gallery/#001">在独立页面打开八个示例</a></strong></p>
+<p>每次只运行当前示例。网页使用独立的 WebGL 2 运行器和原样复制的 GLSL，原生工程中的十个目录及其中的 C++、着色器、说明与已有编译文件均未改动；构建工具仍逐文件校验原始十个目录的 SHA256。</p>
+<span id="more"></span>
+
+<h2 id="在线体验"><a href="#在线体验" class="headerlink" title="在线体验"></a>在线体验</h2>
+<iframe
+  src="/demos/shadertoy-gallery/#001"
+  title="Shadertoy 八个分页示例"
+  style="display:block;width:100%;height:1000px;border:1px solid #283847;border-radius:8px;"
+  loading="lazy"
+  allow="fullscreen"
+  allowfullscreen>
+</iframe>
+
+
+<p>文章内的宽度较小时，检查器会移动到画面下方。可以在演示区域内滚动，或点击独立页面链接获得更大的画面。</p>
+<h2 id="八个示例"><a href="#八个示例" class="headerlink" title="八个示例"></a>八个示例</h2><table>
+<thead>
+<tr>
+<th>新分页</th>
+<th>原目录</th>
+<th>内容</th>
+<th>渲染结构</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="/demos/shadertoy-gallery/#001">001</a></td>
+<td><code>shadertoy_001</code></td>
+<td>反射盒体与双色照明</td>
+<td>单 Image</td>
+</tr>
+<tr>
+<td><a href="/demos/shadertoy-gallery/#002">002</a></td>
+<td><code>shadertoy_002</code></td>
+<td>分形穿行</td>
+<td>单 Image</td>
+</tr>
+<tr>
+<td><a href="/demos/shadertoy-gallery/#003">003</a></td>
+<td><code>shadertoy_003</code></td>
+<td>Seascape 海面</td>
+<td>单 Image</td>
+</tr>
+<tr>
+<td><a href="/demos/shadertoy-gallery/#004">004</a></td>
+<td><code>shadertoy_004</code></td>
+<td>双旋涡与闪电分割</td>
+<td>Noise → A → B → Image</td>
+</tr>
+<tr>
+<td><a href="/demos/shadertoy-gallery/#005">005</a></td>
+<td><code>shadertoy_006</code></td>
+<td>SDF 基元</td>
+<td>单 Image</td>
+</tr>
+<tr>
+<td><a href="/demos/shadertoy-gallery/#006">006</a></td>
+<td><code>shadertoy_007</code></td>
+<td>Mountainous 山地</td>
+<td>二维地形、立方体与三维体积纹理 → Image</td>
+</tr>
+<tr>
+<td><a href="/demos/shadertoy-gallery/#007">007</a></td>
+<td><code>shadertoy_008</code></td>
+<td>Meridian 城市中轴</td>
+<td>A → Image / FXAA</td>
+</tr>
+<tr>
+<td><a href="/demos/shadertoy-gallery/#008">008</a></td>
+<td><code>shadertoy_009</code></td>
+<td>Bluebell Wood 蓝铃花林</td>
+<td>阴影 → 三维 HDR 场景 → Image</td>
+</tr>
+</tbody></table>
+<p>第 005 页对应的原 <code>shadertoy_006</code> 源文件带有 Inigo Quilez 的 MIT 声明；第 006 页对应的原 <code>shadertoy_007</code> 文件署名为 David Hoskins。原文件中的署名、参考链接、版权和使用声明均随 GLSL 保留，可通过页面的“查看着色器”阅读。修改与署名不代表对原作另行授权，各文件原有声明继续适用。</p>
+<h2 id="使用方法"><a href="#使用方法" class="headerlink" title="使用方法"></a>使用方法</h2><ul>
+<li>点击 <code>01</code> 到 <code>08</code>，或使用“上一个 / 下一个”分页。每页都有独立的地址片段，例如 <code>#006</code> 打开 Mountainous 山地。资源路径继续沿用上表中的原目录编号。</li>
+<li>按 <code>Space</code> 暂停或继续播放，拖动时间条定位画面，点击“重置”恢复该例默认参数。</li>
+<li>可调整播放速度与内部渲染比例。较复杂的景观在低比例下更容易流畅运行。</li>
+<li>第 003 页上下移动鼠标改变镜头；第 004 页左右移动鼠标改变分割线；第 005、006 页按住左键左右拖动观察。</li>
+<li>第 007 页可调整太阳高度及车流、行人和镜头漂移；第 008 页可调整阳光、雾、蓝铃花密度与风力。</li>
+<li><code>F</code> 切换全屏，<code>F1</code> 显示或隐藏检查器，左右方向键翻页。点击视口后使用快捷键。</li>
+<li>“查看着色器”显示原样复制的源文件；“保存图片”导出当前画面。</li>
+</ul>
+<h2 id="浏览器实现说明"><a href="#浏览器实现说明" class="headerlink" title="浏览器实现说明"></a>浏览器实现说明</h2><p>WebGL 2 使用 GLSL ES 3.00。网页加载原始着色器后，仅在内存中处理版本、精度、桌面浮点字面量与保留字差异，不把兼容改动写回原文件或着色器副本。</p>
+<p>第 004 页的噪声在浏览器中生成；第 006 页保留地形、岩石立方体与体积纹理预计算；第 008 页单独移植原生场景生成和绘制流程。原生窗口和 ImGui 面板换为网页控件，因此分辨率、输入映射与部分界面细节有所适配。</p>
+<p>第 006 页首次加载需要预计算纹理，第 008 页需要构建三维几何。复杂景观建议使用开启硬件加速的桌面浏览器；部分示例还需要浮点渲染或过滤扩展。切换示例会释放上一页的 GPU 资源，视口不可见或标签页切到后台时暂停渲染。</p>
+
+    </div>
+
+    
+    
+    
+        
+
+<div>
+<ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>本文作者： </strong>OSkirito
+  </li>
+  <li class="post-copyright-link">
+    <strong>本文链接：</strong>
+    <a href="http://example.com/shadertoy-gallery/" title="45-Shadertoy 8个示例集">http://example.com/shadertoy-gallery/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+
+      <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/" rel="tag"># 图形学</a>
+              <a href="/tags/Shader/" rel="tag"># Shader</a>
+              <a href="/tags/GLSL/" rel="tag"># GLSL</a>
+              <a href="/tags/WebGL/" rel="tag"># WebGL</a>
+              <a href="/tags/Shadertoy/" rel="tag"># Shadertoy</a>
+          </div>
+
+        
+
+
+        
+    <div class="post-nav">
+      <div class="post-nav-item">
+    <a href="/pbr-engine-demo/" rel="prev" title="44-一个PBR引擎Demo">
+      <i class="fa fa-chevron-left"></i> 44-一个PBR引擎Demo
+    </a></div>
+      <div class="post-nav-item"></div>
+    </div>
+      </footer>
+    
+  </article>
+  
+  
+  
+
+
+
+          </div>
+          
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let { activeClass } = CONFIG.comments;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+          
+  
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C"><span class="nav-number">1.</span> <span class="nav-text">在线体验</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AB%E4%B8%AA%E7%A4%BA%E4%BE%8B"><span class="nav-number">2.</span> <span class="nav-text">八个示例</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E6%96%B9%E6%B3%95"><span class="nav-number">3.</span> <span class="nav-text">使用方法</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B5%8F%E8%A7%88%E5%99%A8%E5%AE%9E%E7%8E%B0%E8%AF%B4%E6%98%8E"><span class="nav-number">4.</span> <span class="nav-text">浏览器实现说明</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="OSkirito"
+      src="/images/head_image.png">
+  <p class="site-author-name" itemprop="name">OSkirito</p>
+  <div class="site-description" itemprop="description">CG技术的记录与分享</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/archives/">
+        
+          <span class="site-state-item-count">67</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+            <a href="/tags/">
+          
+        <span class="site-state-item-count">33</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/oskirito" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oskirito" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+  <div class="cc-license motion-element" itemprop="license">
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        
+
+        
+
+<div class="copyright">
+  
+  &copy; 2023 – 
+  <span itemprop="copyrightYear">2026</span>
+  <span class="with-love">
+    <i class="fa fa-heart"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">OSkirito</span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+  </div>
+
+        
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+  
+  <script src="/lib/anime.min.js"></script>
+  <script src="/lib/velocity/velocity.min.js"></script>
+  <script src="/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/js/utils.js"></script>
+
+<script src="/js/motion.js"></script>
+
+
+<script src="/js/schemes/pisces.js"></script>
+
+
+<script src="/js/next-boot.js"></script>
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+
+</body>
+</html>

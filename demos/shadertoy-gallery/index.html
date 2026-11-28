@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="八个 Shadertoy 示例的 WebGL 2 分页展示。">
+  <title>Shader Studies · 001—008</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23111c27'/%3E%3Cpath fill='none' stroke='%23efbb80' stroke-width='3' d='m14 11-8 9 8 9m12-18 8 9-8 9M23 7l-6 26'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="gallery">
+    <header class="site-header"><a class="brand" href="#001" aria-label="返回第一个示例"><span class="brand-icon">&lt;/&gt;</span><div><h1>Shader Studies</h1><span>SHADERTOY · 001 — 008</span></div></a><div class="header-tags"><span class="badge">WEBGL 2</span><span class="source-badge">原工程保持不变</span></div></header>
+    <section class="intro"><div><div class="eyebrow" id="demo-subtitle">Reflection study</div><h2><span id="demo-number">001</span><span id="demo-title">反射盒体与双色照明</span></h2></div><span id="page-count" class="page-count">01 / 08</span></section>
+    <nav id="pagination" class="pagination" aria-label="八个示例分页"><button id="previous" aria-label="上一个示例">← 上一个</button><div id="page-numbers" class="page-numbers"></div><button id="next" aria-label="下一个示例">下一个 →</button></nav>
+
+    <div class="content-grid">
+      <section class="viewer" aria-label="实时渲染">
+        <div class="viewer-toolbar"><span><i class="live-dot"></i> REALTIME / <span id="pipeline-label">Image</span></span><div><button id="save-frame" title="保存当前画面">保存图片</button><button id="fullscreen" title="全屏 [F]">全屏 ⛶</button></div></div>
+        <div id="stage" class="stage"><canvas id="canvas" tabindex="0" aria-label="Shadertoy 实时画面"></canvas><div id="stage-hud" class="stage-hud">001 / IMAGE</div><div id="loading" class="loading"><div id="spinner" class="spinner"></div><strong id="loading-title">准备示例</strong><p id="loading-detail">正在初始化 WebGL 2…</p><progress id="loading-progress" max="1" value="0" hidden></progress><button id="retry" hidden>重新加载</button></div></div>
+        <div class="viewer-footer"><span id="interaction">自动动画</span><span id="stats">—</span></div>
+        <div class="playback-toolbar"><button id="play" class="accent">Ⅱ 暂停</button><button id="reset">↺ 重置</button><label>速度<select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><label class="quality-label">渲染比例<select id="quality" aria-label="渲染比例"><option value=".4">40% · 低</option><option value=".67" selected>67% · 平衡</option><option value="1">100% · 高</option></select></label><span id="time-label">0.00 s</span></div>
+        <label class="scrubber"><span>时间</span><input id="time" type="range" min="0" max="240" step=".01" value="0" aria-label="场景时间"><input id="time-value" type="number" min="0" max="3600" step=".1" value="0" aria-label="精确时间，秒"><span>s</span></label>
+      </section>
+
+      <aside id="control-panel" class="control-panel"><div class="panel-title"><h3>示例检查器</h3><span id="type-label">FRAGMENT</span></div><p id="description"></p><div class="separator"></div><div id="demo-controls"></div><div class="separator"></div><div class="technical-heading">RENDER PIPELINE</div><p id="pipeline-detail" class="technical-text"></p><div class="technical-heading">SOURCE</div><code id="source-directory">src/shadertoy_001</code><p class="source-note">GLSL 副本保留原始字节。版本与精度兼容仅在浏览器内存中完成。</p><div class="button-row"><button id="view-source">查看着色器</button><button id="about-open">运行说明</button></div><div id="credit" class="credit" hidden></div></aside>
+    </div>
+    <footer class="status"><span id="status" role="status" aria-live="polite">正在加载…</span><span>← → 翻页 <i>·</i> Space 播放 <i>·</i> F 全屏</span></footer>
+  </main>
+
+  <dialog id="source-dialog"><header><div><span class="eyebrow">ORIGINAL GLSL COPY</span><h3>查看当前示例源码</h3></div><button data-close="source-dialog" aria-label="关闭源码">✕</button></header><div class="source-toolbar"><select id="source-file" aria-label="着色器文件"></select><button id="download-source">下载此文件</button></div><pre id="source-code" tabindex="0"></pre><p class="source-note">这里展示原样复制的文件及原有声明；运行器不会将浏览器兼容修改写回原工程。</p></dialog>
+  <dialog id="about-dialog"><header><div><span class="eyebrow">SHADER STUDIES</span><h3>八个示例，一个展示页</h3></div><button data-close="about-dialog" aria-label="关闭说明">✕</button></header><p>数字分页在同一页面切换示例。每次只运行当前页，离开时释放该页的缓冲、纹理和几何资源。</p><p>所有着色器由本目录加载，不依赖 CDN。浏览器使用 WebGL 2；原生 OpenGL 3.3 的版本声明、精度和浮点字面量在内存中做兼容处理。</p><p>部分景观需要浮点渲染扩展，第 006 页首次会预计算地形、立方体和体积纹理。画面较慢时，可降低“渲染比例”；离开浏览器标签页或视口不可见时会暂停渲染。</p><p>八个分页按展示顺序重新编号；检查器中的 SOURCE 标明对应的原生目录，原文件中的署名和声明随 GLSL 副本保留。</p><p class="source-note">触屏支持点击和拖动。键盘输入在本演示获得焦点时使用；F1 可显示或隐藏检查器。</p></dialog>
+  <script type="module">import('./app.js').catch(error=>{document.querySelector('#loading-title').textContent='无法启动展示页';document.querySelector('#loading-detail').textContent=location.protocol==='file:'?'请通过 HTTP(S) 访问。可在项目根目录运行 python -m http.server 8080 --directory src/shadertoy_gallery/web。':error.message;document.querySelector('#spinner').hidden=true;console.error(error);});</script>
+</body>
+</html>

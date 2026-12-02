@@ -1,1045 +1,285 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#222">
-<meta name="generator" content="Hexo 5.4.2">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-
-<script id="hexo-configurations">
-    var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"example.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
-  </script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f0">
   <meta name="description" content="CG技术的记录与分享">
-<meta property="og:type" content="website">
-<meta property="og:title" content="OS&#39;s Blog">
-<meta property="og:url" content="http://example.com/page/4/index.html">
-<meta property="og:site_name" content="OS&#39;s Blog">
-<meta property="og:description" content="CG技术的记录与分享">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:author" content="OSkirito">
-<meta name="twitter:card" content="summary">
-
-<link rel="canonical" href="http://example.com/page/4/">
-
-
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : true,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
-</script>
-
-  <title>OS's Blog</title>
-  
-
-
-
-
-
-
-  <noscript>
-  <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
-  </style>
-</noscript>
-
+  <link rel="icon" href="/images/favicon-16x16-next.png" type="image/png">
+  <link rel="stylesheet" href="/css/blog-pages.css">
+  <title>文章 · 第 4 页 | OS's Blog</title>
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
+<body class="blog-pages">
+  <a class="blog-skip" href="#main-content">跳到内容</a>
+  <header class="blog-header">
+    <div class="blog-wrap blog-header-inner">
+      <a class="blog-brand" href="/">
+        <span class="blog-brand-mark" aria-hidden="true">OS</span>
+        <span>OS's Blog</span>
+      </a>
+      <nav class="blog-nav" aria-label="站点导航">
+        <a href="/" aria-current="location">首页</a>
+        <a href="/archives/">归档</a>
+        <a href="/tags/">标签</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <a class="blog-header-github" target="_blank" rel="noopener" href="https://github.com/OSkirito">GitHub <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">OS's Blog</h1>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-    </div>
-  </div>
-</div>
-
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/home/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">33</span></a>
-
-  </li>
-        <li class="menu-item menu-item-categories">
-
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">67</span></a>
-
-  </li>
-  </ul>
-</nav>
-
-
-
-
-</div>
-    </header>
-
+  </header>
+  <main class="blog-wrap" id="main-content" tabindex="-1">
     
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
-  </div>
+  
 
-
-    <main class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          
-
-          <div class="content index posts-expand">
+  <div class="blog-columns blog-columns-paged">
+    <section id="latest" aria-labelledby="blog-latest-title">
+      <div class="blog-section-heading">
+        
+          <h1 id="blog-latest-title">文章</h1>
+        
+        <a href="/archives/">查看归档 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="blog-post-list">
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-02-28T09:26:52.000Z">2024-02-28</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
             
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/02/28/21-%E6%B7%B7%E5%90%88/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/02/28/21-%E6%B7%B7%E5%90%88/" class="post-title-link" itemprop="url">21-混合</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-02-28 17:26:52" itemprop="dateCreated datePublished" datetime="2024-02-28T17:26:52+08:00">2024-02-28</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-13 16:29:46" itemprop="dateModified" datetime="2024-09-13T16:29:46+08:00">2024-09-13</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>OpenGL中，混合(Blending)通常是实现物体透明度(Transparency)的一种技术。透明就是说一个物体不是纯色，它的颜色是物体本身的颜色和它背后其它物体的颜色的不同强度结合。比如有色玻璃窗就是一个透明的物体，玻璃有它自己的颜色，但它最终的颜色还包含了玻璃之后所有物体的颜色。 透明的物体可以是完全透明的（让所有的颜色穿过），或者是半透明的（它让…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/02/28/21-%E6%B7%B7%E5%90%88/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/02/22/20-%E6%A8%A1%E6%9D%BF%E6%B5%8B%E8%AF%95/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/02/22/20-%E6%A8%A1%E6%9D%BF%E6%B5%8B%E8%AF%95/" class="post-title-link" itemprop="url">20-模板测试</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-02-22 16:37:25" itemprop="dateCreated datePublished" datetime="2024-02-22T16:37:25+08:00">2024-02-22</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-13 15:50:17" itemprop="dateModified" datetime="2024-09-13T15:50:17+08:00">2024-09-13</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>模板测试 当片段着色器处理完一个片段之后，模板测试(Stencil Test)会开始执行，和深度测试一样，它也会丢弃片段，被保留的片段会进入深度测试，它可能会丢弃更多的片段。模板测试是根据另一个缓冲来进行的，它叫做模板缓冲(Stencil Buffer)，可以在渲染的时候更新它来获得一些很有意思的效果。 一个模板缓冲中，每个模板值(Stencil Value…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/02/22/20-%E6%A8%A1%E6%9D%BF%E6%B5%8B%E8%AF%95/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/01/25/19-%E6%B7%B1%E5%BA%A6%E6%B5%8B%E8%AF%95/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/01/25/19-%E6%B7%B1%E5%BA%A6%E6%B5%8B%E8%AF%95/" class="post-title-link" itemprop="url">19-深度测试</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-01-25 18:23:35" itemprop="dateCreated datePublished" datetime="2024-01-25T18:23:35+08:00">2024-01-25</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-13 15:39:22" itemprop="dateModified" datetime="2024-09-13T15:39:22+08:00">2024-09-13</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>深度测试 深度缓冲就像颜色缓冲一样，在每个片段中储存了信息，并且和颜色缓冲有着一样的宽度和高度。深度缓冲是由窗口系统自动创建的，它会以16、24或32位float的形式储存它的深度值。在大部分的系统中，深度缓冲的精度都是24位。 当深度测试(Depth Testing)被启用的时候，OpenGL会将一个片段的深度值与深度缓冲的内容进行对比。OpenGL会执行…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/01/25/19-%E6%B7%B1%E5%BA%A6%E6%B5%8B%E8%AF%95/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/01/14/18-%E5%9C%A8OpenGL%E4%B8%AD%E5%8A%A0%E8%BD%BD%E6%A8%A1%E5%9E%8B/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/01/14/18-%E5%9C%A8OpenGL%E4%B8%AD%E5%8A%A0%E8%BD%BD%E6%A8%A1%E5%9E%8B/" class="post-title-link" itemprop="url">18-在OpenGL中加载模型</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-01-14 21:11:35" itemprop="dateCreated datePublished" datetime="2024-01-14T21:11:35+08:00">2024-01-14</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-13 14:20:31" itemprop="dateModified" datetime="2024-09-13T14:20:31+08:00">2024-09-13</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>Assimp库 由于使用的是VScode，所以可以直接导入模型加载库（Assimp），你可以在这里获取 然后修改Makefile文件</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/01/14/18-%E5%9C%A8OpenGL%E4%B8%AD%E5%8A%A0%E8%BD%BD%E6%A8%A1%E5%9E%8B/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/01/09/17-OpenGL%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%85%89%E6%BA%90/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/01/09/17-OpenGL%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%85%89%E6%BA%90/" class="post-title-link" itemprop="url">17-OpenGL中的多光源</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-01-09 14:05:28" itemprop="dateCreated datePublished" datetime="2024-01-09T14:05:28+08:00">2024-01-09</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-13 12:25:59" itemprop="dateModified" datetime="2024-09-13T12:25:59+08:00">2024-09-13</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>目前，我们的程序包括了冯氏着色(Phong Shading)、材质(Material)、光照贴图(Lighting Map)以及不同种类的光源(Light Caster)。接下来，结合之前的知识，创建一个包含六个光源的场景，模拟一个类似太阳的定向光(Directional Light)光源，四个分散在场景中的点光源(Point Light)，以及一个手电筒(…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/01/09/17-OpenGL%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%85%89%E6%BA%90/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/01/05/16-OpenGL%E4%B8%AD%E7%9A%84%E5%85%89%E6%BA%90/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/01/05/16-OpenGL%E4%B8%AD%E7%9A%84%E5%85%89%E6%BA%90/" class="post-title-link" itemprop="url">16-OpenGL中的光源</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-01-05 17:03:52" itemprop="dateCreated datePublished" datetime="2024-01-05T17:03:52+08:00">2024-01-05</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-19 19:43:58" itemprop="dateModified" datetime="2024-09-19T19:43:58+08:00">2024-09-19</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>目前使用的光照都来自于空间中的一个点光源，但现实世界中，有很多种类的光源，每种的表现都不同。 定向光&#x2F;平行光 当一个光源处于很远的地方时，来自光源的每条光线就会近似于互相平行。不论物体和&#x2F;或者观察者的位置，看起来好像所有的光都来自于同一个方向。当一个光源处于无限远处时，它就被称为定向光，因为它的所有光线都有着相同的方向，它与光源的位置是没有关系的。太阳就是定…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/01/05/16-OpenGL%E4%B8%AD%E7%9A%84%E5%85%89%E6%BA%90/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/01/04/15-OpenGL%E4%B8%AD%E7%9A%84%E5%85%89%E7%85%A7%E8%B4%B4%E5%9B%BE/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/01/04/15-OpenGL%E4%B8%AD%E7%9A%84%E5%85%89%E7%85%A7%E8%B4%B4%E5%9B%BE/" class="post-title-link" itemprop="url">15-OpenGL中的光照贴图</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-01-04 19:37:10" itemprop="dateCreated datePublished" datetime="2024-01-04T19:37:10+08:00">2024-01-04</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-19 19:44:24" itemprop="dateModified" datetime="2024-09-19T19:44:24+08:00">2024-09-19</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>目前，我们的物体都是纯色，现在需要为它贴上纹理。在光照场景中，这个纹理通常叫做漫反射贴图(Diffuse Map)，它是一个表现了物体所有的漫反射颜色的纹理图像。 将纹理储存在Material结构体的采样器sampler2D中，并将采样的结果与漫反射进行计算： 因为添加了纹理，需要对顶点着色器进行修改：</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/01/04/15-OpenGL%E4%B8%AD%E7%9A%84%E5%85%89%E7%85%A7%E8%B4%B4%E5%9B%BE/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/01/04/14-OpenGL%E4%B8%AD%E7%9A%84%E6%9D%90%E8%B4%A8/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/01/04/14-OpenGL%E4%B8%AD%E7%9A%84%E6%9D%90%E8%B4%A8/" class="post-title-link" itemprop="url">14-OpenGL中的材质</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-01-04 15:31:41" itemprop="dateCreated datePublished" datetime="2024-01-04T15:31:41+08:00">2024-01-04</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-19 19:44:51" itemprop="dateModified" datetime="2024-09-19T19:44:51+08:00">2024-09-19</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>在现实世界里，每个物体会对光产生不同的反应。比如，钢制物体看起来通常会比陶土花瓶更闪闪发光，一个木头箱子也不会与一个钢制箱子反射同样程度的光。有些物体反射光的时候不会有太多的散射(Scatter)，因而产生较小的高光点，而有些物体则会散射很多，产生一个有着更大半径的高光点。如果想要在OpenGL中模拟多种类型的物体，必须针对每种表面定义不同的材质(Mater…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/01/04/14-OpenGL%E4%B8%AD%E7%9A%84%E6%9D%90%E8%B4%A8/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/01/03/13-%E5%9F%BA%E7%A1%80%E5%85%89%E7%85%A7/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/01/03/13-%E5%9F%BA%E7%A1%80%E5%85%89%E7%85%A7/" class="post-title-link" itemprop="url">13-基础光照</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-01-03 16:17:24" itemprop="dateCreated datePublished" datetime="2024-01-03T16:17:24+08:00">2024-01-03</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-19 19:45:21" itemprop="dateModified" datetime="2024-09-19T19:45:21+08:00">2024-09-19</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>简述 图形学中有很多光照模型，冯氏光照模型(Phong Lighting Model)是一种简单的基础光照模型。冯氏光照模型的主要结构由3个分量组成：环境(Ambient)、漫反射(Diffuse)和镜面(Specular)光照。这些光照分量如下图所示： 环境光照(Ambient Lighting)</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/01/03/13-%E5%9F%BA%E7%A1%80%E5%85%89%E7%85%A7/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/01/03/12-%E9%A2%9C%E8%89%B2%E4%B8%8E%E5%85%89%E7%85%A7/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/01/03/12-%E9%A2%9C%E8%89%B2%E4%B8%8E%E5%85%89%E7%85%A7/" class="post-title-link" itemprop="url">12-颜色与光照</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-01-03 10:57:34" itemprop="dateCreated datePublished" datetime="2024-01-03T10:57:34+08:00">2024-01-03</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-19 19:45:48" itemprop="dateModified" datetime="2024-09-19T19:45:48+08:00">2024-09-19</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>颜色可以由数字化的红色(Red)、绿色(Green)和蓝色(Blue)三个分量组成，它们通常被缩写为RGB。仅仅用这三个值就可以组合出任意一种颜色。例如，要获取一个珊瑚红(Coral)色的话，可以定义这样的一个颜色向量： 在现实生活中看到某一物体的颜色并不是这个物体真正拥有的颜色，而是它所反射的(Reflected)颜色。换句话说，那些不能被物体所吸收的颜色…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/01/03/12-%E9%A2%9C%E8%89%B2%E4%B8%8E%E5%85%89%E7%85%A7/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-
-  
-  <nav class="pagination">
-    <a class="extend prev" rel="prev" href="/page/3/"><i class="fa fa-angle-left" aria-label="上一页"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/3/">3</a><span class="page-number current">4</span><a class="page-number" href="/page/5/">5</a><span class="space">&hellip;</span><a class="page-number" href="/page/7/">7</a><a class="extend next" rel="next" href="/page/5/"><i class="fa fa-angle-right" aria-label="下一页"></i></a>
-  </nav>
-
-
-
-          </div>
-          
-
-<script>
-  window.addEventListener('tabs:register', () => {
-    let { activeClass } = CONFIG.comments;
-    if (CONFIG.comments.storage) {
-      activeClass = localStorage.getItem('comments_active') || activeClass;
-    }
-    if (activeClass) {
-      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
-      if (activeTab) {
-        activeTab.click();
-      }
-    }
-  });
-  if (CONFIG.comments.storage) {
-    window.addEventListener('tabs:click', event => {
-      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
-      let commentClass = event.target.classList[1];
-      localStorage.setItem('comments_active', commentClass);
-    });
-  }
-</script>
-
-        </div>
-          
-  
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
-  </div>
-
-  <aside class="sidebar">
-    <div class="sidebar-inner">
-
-      <ul class="sidebar-nav motion-element">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <!--noindex-->
-      <div class="post-toc-wrap sidebar-panel">
-      </div>
-      <!--/noindex-->
-
-      <div class="site-overview-wrap sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="OSkirito"
-      src="/images/head_image.png">
-  <p class="site-author-name" itemprop="name">OSkirito</p>
-  <div class="site-description" itemprop="description">CG技术的记录与分享</div>
-</div>
-<div class="site-state-wrap motion-element">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives/">
+              <h2 class="blog-post-title"><a href="/2024/02/28/21-%E6%B7%B7%E5%90%88/">21-混合</a></h2>
+            
+            <div class="blog-post-summary"><p>OpenGL中，混合(Blending)通常是实现物体透明度(Transparency)的一种技术。透明就是说一个物体不是纯色，它的颜色是物体本身的颜色和它背后其它物体的颜色的不同强度结合。比如有色玻璃窗就是一个透明的物体，玻璃有它自己的颜色，但它最终的颜色还包含了玻璃之后所有物体的颜色。 透明的物体可以是完全透明的（让所有的颜色穿过），或者是半透明的（它让…</p></div>
+            <a class="blog-read-more" href="/2024/02/28/21-%E6%B7%B7%E5%90%88/" rel="contents" aria-label="阅读全文 · 21-混合">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
         
-          <span class="site-state-item-count">67</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-02-22T08:37:25.000Z">2024-02-22</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2024/02/22/20-%E6%A8%A1%E6%9D%BF%E6%B5%8B%E8%AF%95/">20-模板测试</a></h2>
+            
+            <div class="blog-post-summary"><p>模板测试 当片段着色器处理完一个片段之后，模板测试(Stencil Test)会开始执行，和深度测试一样，它也会丢弃片段，被保留的片段会进入深度测试，它可能会丢弃更多的片段。模板测试是根据另一个缓冲来进行的，它叫做模板缓冲(Stencil Buffer)，可以在渲染的时候更新它来获得一些很有意思的效果。 一个模板缓冲中，每个模板值(Stencil Value…</p></div>
+            <a class="blog-read-more" href="/2024/02/22/20-%E6%A8%A1%E6%9D%BF%E6%B5%8B%E8%AF%95/" rel="contents" aria-label="阅读全文 · 20-模板测试">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-01-25T10:23:35.000Z">2024-01-25</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2024/01/25/19-%E6%B7%B1%E5%BA%A6%E6%B5%8B%E8%AF%95/">19-深度测试</a></h2>
+            
+            <div class="blog-post-summary"><p>深度测试 深度缓冲就像颜色缓冲一样，在每个片段中储存了信息，并且和颜色缓冲有着一样的宽度和高度。深度缓冲是由窗口系统自动创建的，它会以16、24或32位float的形式储存它的深度值。在大部分的系统中，深度缓冲的精度都是24位。 当深度测试(Depth Testing)被启用的时候，OpenGL会将一个片段的深度值与深度缓冲的内容进行对比。OpenGL会执行…</p></div>
+            <a class="blog-read-more" href="/2024/01/25/19-%E6%B7%B1%E5%BA%A6%E6%B5%8B%E8%AF%95/" rel="contents" aria-label="阅读全文 · 19-深度测试">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-01-14T13:11:35.000Z">2024-01-14</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2024/01/14/18-%E5%9C%A8OpenGL%E4%B8%AD%E5%8A%A0%E8%BD%BD%E6%A8%A1%E5%9E%8B/">18-在OpenGL中加载模型</a></h2>
+            
+            <div class="blog-post-summary"><p>Assimp库 由于使用的是VScode，所以可以直接导入模型加载库（Assimp），你可以在这里获取 然后修改Makefile文件</p></div>
+            <a class="blog-read-more" href="/2024/01/14/18-%E5%9C%A8OpenGL%E4%B8%AD%E5%8A%A0%E8%BD%BD%E6%A8%A1%E5%9E%8B/" rel="contents" aria-label="阅读全文 · 18-在OpenGL中加载模型">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-01-09T06:05:28.000Z">2024-01-09</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2024/01/09/17-OpenGL%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%85%89%E6%BA%90/">17-OpenGL中的多光源</a></h2>
+            
+            <div class="blog-post-summary"><p>目前，我们的程序包括了冯氏着色(Phong Shading)、材质(Material)、光照贴图(Lighting Map)以及不同种类的光源(Light Caster)。接下来，结合之前的知识，创建一个包含六个光源的场景，模拟一个类似太阳的定向光(Directional Light)光源，四个分散在场景中的点光源(Point Light)，以及一个手电筒(…</p></div>
+            <a class="blog-read-more" href="/2024/01/09/17-OpenGL%E4%B8%AD%E7%9A%84%E5%A4%9A%E5%85%89%E6%BA%90/" rel="contents" aria-label="阅读全文 · 17-OpenGL中的多光源">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-01-05T09:03:52.000Z">2024-01-05</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2024/01/05/16-OpenGL%E4%B8%AD%E7%9A%84%E5%85%89%E6%BA%90/">16-OpenGL中的光源</a></h2>
+            
+            <div class="blog-post-summary"><p>目前使用的光照都来自于空间中的一个点光源，但现实世界中，有很多种类的光源，每种的表现都不同。 定向光&#x2F;平行光 当一个光源处于很远的地方时，来自光源的每条光线就会近似于互相平行。不论物体和&#x2F;或者观察者的位置，看起来好像所有的光都来自于同一个方向。当一个光源处于无限远处时，它就被称为定向光，因为它的所有光线都有着相同的方向，它与光源的位置是没有关系的。太阳就是定…</p></div>
+            <a class="blog-read-more" href="/2024/01/05/16-OpenGL%E4%B8%AD%E7%9A%84%E5%85%89%E6%BA%90/" rel="contents" aria-label="阅读全文 · 16-OpenGL中的光源">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-01-04T11:37:10.000Z">2024-01-04</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2024/01/04/15-OpenGL%E4%B8%AD%E7%9A%84%E5%85%89%E7%85%A7%E8%B4%B4%E5%9B%BE/">15-OpenGL中的光照贴图</a></h2>
+            
+            <div class="blog-post-summary"><p>目前，我们的物体都是纯色，现在需要为它贴上纹理。在光照场景中，这个纹理通常叫做漫反射贴图(Diffuse Map)，它是一个表现了物体所有的漫反射颜色的纹理图像。 将纹理储存在Material结构体的采样器sampler2D中，并将采样的结果与漫反射进行计算： 因为添加了纹理，需要对顶点着色器进行修改：</p></div>
+            <a class="blog-read-more" href="/2024/01/04/15-OpenGL%E4%B8%AD%E7%9A%84%E5%85%89%E7%85%A7%E8%B4%B4%E5%9B%BE/" rel="contents" aria-label="阅读全文 · 15-OpenGL中的光照贴图">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-01-04T07:31:41.000Z">2024-01-04</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2024/01/04/14-OpenGL%E4%B8%AD%E7%9A%84%E6%9D%90%E8%B4%A8/">14-OpenGL中的材质</a></h2>
+            
+            <div class="blog-post-summary"><p>在现实世界里，每个物体会对光产生不同的反应。比如，钢制物体看起来通常会比陶土花瓶更闪闪发光，一个木头箱子也不会与一个钢制箱子反射同样程度的光。有些物体反射光的时候不会有太多的散射(Scatter)，因而产生较小的高光点，而有些物体则会散射很多，产生一个有着更大半径的高光点。如果想要在OpenGL中模拟多种类型的物体，必须针对每种表面定义不同的材质(Mater…</p></div>
+            <a class="blog-read-more" href="/2024/01/04/14-OpenGL%E4%B8%AD%E7%9A%84%E6%9D%90%E8%B4%A8/" rel="contents" aria-label="阅读全文 · 14-OpenGL中的材质">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-01-03T08:17:24.000Z">2024-01-03</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2024/01/03/13-%E5%9F%BA%E7%A1%80%E5%85%89%E7%85%A7/">13-基础光照</a></h2>
+            
+            <div class="blog-post-summary"><p>简述 图形学中有很多光照模型，冯氏光照模型(Phong Lighting Model)是一种简单的基础光照模型。冯氏光照模型的主要结构由3个分量组成：环境(Ambient)、漫反射(Diffuse)和镜面(Specular)光照。这些光照分量如下图所示： 环境光照(Ambient Lighting)</p></div>
+            <a class="blog-read-more" href="/2024/01/03/13-%E5%9F%BA%E7%A1%80%E5%85%89%E7%85%A7/" rel="contents" aria-label="阅读全文 · 13-基础光照">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-01-03T02:57:34.000Z">2024-01-03</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2024/01/03/12-%E9%A2%9C%E8%89%B2%E4%B8%8E%E5%85%89%E7%85%A7/">12-颜色与光照</a></h2>
+            
+            <div class="blog-post-summary"><p>颜色可以由数字化的红色(Red)、绿色(Green)和蓝色(Blue)三个分量组成，它们通常被缩写为RGB。仅仅用这三个值就可以组合出任意一种颜色。例如，要获取一个珊瑚红(Coral)色的话，可以定义这样的一个颜色向量： 在现实生活中看到某一物体的颜色并不是这个物体真正拥有的颜色，而是它所反射的(Reflected)颜色。换句话说，那些不能被物体所吸收的颜色…</p></div>
+            <a class="blog-read-more" href="/2024/01/03/12-%E9%A2%9C%E8%89%B2%E4%B8%8E%E5%85%89%E7%85%A7/" rel="contents" aria-label="阅读全文 · 12-颜色与光照">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
       </div>
-      <div class="site-state-item site-state-tags">
-            <a href="/tags/">
-          
-        <span class="site-state-item-count">33</span>
-        <span class="site-state-item-name">标签</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author motion-element">
-      <span class="links-of-author-item">
-        <a href="https://github.com/oskirito" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oskirito" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
+      
+        <nav class="blog-pagination" aria-label="文章分页">
+          <a class="extend prev" rel="prev" href="/page/3/">上一页</a><a class="page-number" href="/">1</a><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><span class="page-number current">4</span><a class="page-number" href="/page/5/">5</a><a class="page-number" href="/page/6/">6</a><a class="page-number" href="/page/7/">7</a><a class="extend next" rel="next" href="/page/5/">下一页</a>
+        </nav>
+      
+    </section>
+    <aside class="blog-aside" aria-label="互动示例与主题">
+      <div class="blog-section-heading"><h2>互动示例</h2></div>
+      <a class="blog-aside-project" href="/demos/shadertoy-gallery/#008">
+        <img src="/blog-assets/shadertoy.webp" width="840" height="473" loading="lazy" alt="Shadertoy 示例 08 蓝铃花林">
+        <span class="blog-aside-caption"><span><strong>Shadertoy 示例集</strong><small>8 个可在浏览器运行的着色器</small></span><span class="blog-visual-icon" aria-hidden="true">↗</span></span>
+      </a>
+      <section class="blog-topics" aria-labelledby="blog-topics-title">
+        <h2 id="blog-topics-title">按主题浏览</h2>
+        <ul class="blog-topic-links">
+          <li><a href="/tags/OpenGL/">OpenGL</a></li>
+          <li><a href="/tags/PBR/">PBR</a></li>
+          <li><a href="/tags/Shader/">Shader</a></li>
+          <li><a href="/tags/GLSL/">GLSL</a></li>
+          <li><a href="/tags/DCC/">DCC</a></li>
+          <li><a href="/tags/Katana/">Katana</a></li>
+        </ul>
+      </section>
+    </aside>
   </div>
-  <div class="cc-license motion-element" itemprop="license">
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
-  </div>
 
-
-
+  </main>
+  <footer class="blog-footer">
+    <div class="blog-wrap blog-footer-inner">
+      <div>
+        <a class="blog-footer-brand" href="/">OS's Blog</a>
+        <p>© 2023–2026 OSkirito</p>
       </div>
-
+      <div class="blog-footer-links">
+        <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>
+        <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>
+        <a target="_blank" rel="noopener" href="https://theme-next.org/">NexT</a>
+      </div>
     </div>
-  </aside>
-  <div id="sidebar-dimmer"></div>
-
-
-      </div>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 2023 – 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">OSkirito</span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
-  </div>
-
-        
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
-  </div>
-
-  
-  <script src="/lib/anime.min.js"></script>
-  <script src="/lib/velocity/velocity.min.js"></script>
-  <script src="/lib/velocity/velocity.ui.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-<script src="/js/motion.js"></script>
-
-
-<script src="/js/schemes/pisces.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  
-
+  </footer>
 </body>
 </html>

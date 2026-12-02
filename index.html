@@ -1,1026 +1,307 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#222">
-<meta name="generator" content="Hexo 5.4.2">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-
-<script id="hexo-configurations">
-    var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"example.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
-  </script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f0">
   <meta name="description" content="CG技术的记录与分享">
-<meta property="og:type" content="website">
-<meta property="og:title" content="OS&#39;s Blog">
-<meta property="og:url" content="http://example.com/index.html">
-<meta property="og:site_name" content="OS&#39;s Blog">
-<meta property="og:description" content="CG技术的记录与分享">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:author" content="OSkirito">
-<meta name="twitter:card" content="summary">
-
-<link rel="canonical" href="http://example.com/">
-
-
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : true,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
-</script>
-
+  <link rel="icon" href="/images/favicon-16x16-next.png" type="image/png">
+  <link rel="stylesheet" href="/css/blog-pages.css">
   <title>OS's Blog</title>
-  
-
-
-
-
-
-
-  <noscript>
-  <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
-  </style>
-</noscript>
-
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
+<body class="blog-pages">
+  <a class="blog-skip" href="#main-content">跳到内容</a>
+  <header class="blog-header">
+    <div class="blog-wrap blog-header-inner">
+      <a class="blog-brand" href="/">
+        <span class="blog-brand-mark" aria-hidden="true">OS</span>
+        <span>OS's Blog</span>
+      </a>
+      <nav class="blog-nav" aria-label="站点导航">
+        <a href="/" aria-current="page">首页</a>
+        <a href="/archives/">归档</a>
+        <a href="/tags/">标签</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <a class="blog-header-github" target="_blank" rel="noopener" href="https://github.com/OSkirito">GitHub <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">OS's Blog</h1>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-    </div>
-  </div>
-</div>
-
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/home/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">33</span></a>
-
-  </li>
-        <li class="menu-item menu-item-categories">
-
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">67</span></a>
-
-  </li>
-  </ul>
-</nav>
-
-
-
-
-</div>
-    </header>
-
+  </header>
+  <main class="blog-wrap" id="main-content" tabindex="-1">
     
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
-  </div>
+  
+    <section class="blog-hero" aria-labelledby="blog-hero-title">
+      <div class="blog-hero-copy">
+        <p class="blog-kicker">CG 技术笔记</p>
+        <h1 id="blog-hero-title">图形学，<br>从原理到画面<span class="blog-period">。</span></h1>
+        <p class="blog-lead">记录实时渲染、着色器和 DCC 工具，分享可在浏览器运行的图形实验。</p>
+        <div class="blog-actions">
+          <a class="blog-button blog-button-primary" href="#latest">浏览文章 <span aria-hidden="true">↓</span></a>
+          <a class="blog-button" href="/about/">关于我 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <a class="blog-hero-visual" href="/demos/engine-demo/">
+        <img src="/blog-assets/pbr-engine.webp" width="1280" height="720" fetchpriority="high" alt="PBR 引擎渲染的铜色与青色材质球">
+        <span class="blog-project-caption">
+          <span><strong>PBR 引擎 Demo</strong><small>材质、灯光与关键帧动画</small></span>
+          <span class="blog-visual-icon" aria-hidden="true">↗</span>
+        </span>
+      </a>
+    </section>
+  
 
-
-    <main class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          
-
-          <div class="content index posts-expand">
+  <div class="blog-columns">
+    <section id="latest" aria-labelledby="blog-latest-title">
+      <div class="blog-section-heading">
+        
+          <h2 id="blog-latest-title">最近文章</h2>
+        
+        <a href="/archives/">查看归档 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="blog-post-list">
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2026-11-27T16:15:00.000Z">2026-11-28</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
             
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/shadertoy-gallery/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/shadertoy-gallery/" class="post-title-link" itemprop="url">45-Shadertoy 8个示例集</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-              
-
-              <time title="创建时间：2026-11-28 00:15:00 / 修改时间：15:35:03" itemprop="dateCreated datePublished" datetime="2026-11-28T00:15:00+08:00">2026-11-28</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p><strong><a href="/demos/shadertoy-gallery/#001">在独立页面打开八个示例</a></strong></p>
-<p>每次只运行当前示例。网页使用独立的 WebGL 2 运行器和原样复制的 GLSL，原生工程中的十个目录及其中的 C++、着色器、说明与已有编译文件均未改动；构建工具仍逐文件校验原始十个目录的 SHA256。</p>
+              <h3 class="blog-post-title"><a href="/shadertoy-gallery/">45-Shadertoy 8个示例集</a></h3>
+            
+            <div class="blog-post-summary"><p><strong><a href="/demos/shadertoy-gallery/#001">在独立页面打开八个示例</a></strong></p>
+<p>每次只运行当前示例。网页使用独立的 WebGL 2 运行器和原样复制的 GLSL，原生工程中的十个目录及其中的 C++、着色器、说明与已有编译文件均未改动；构建工具仍逐文件校验原始十个目录的 SHA256。</p></div>
+            <a class="blog-read-more" href="/shadertoy-gallery/#more" rel="contents" aria-label="阅读全文 · 45-Shadertoy 8个示例集">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
         
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/shadertoy-gallery/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/pbr-engine-demo/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/pbr-engine-demo/" class="post-title-link" itemprop="url">44-一个PBR引擎Demo</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2026-11-27T16:00:00.000Z">2026-11-28</time>
               
-
-              <time title="创建时间：2026-11-28 00:00:00 / 修改时间：15:34:50" itemprop="dateCreated datePublished" datetime="2026-11-28T00:00:00+08:00">2026-11-28</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>这个示例把场景检查、PBR 材质、灯光与关键帧动画放到了浏览器中，可以直接交互操作。</p>
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/PBR/">PBR</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h3 class="blog-post-title"><a href="/pbr-engine-demo/">44-一个PBR引擎Demo</a></h3>
+            
+            <div class="blog-post-summary"><p>这个示例把场景检查、PBR 材质、灯光与关键帧动画放到了浏览器中，可以直接交互操作。</p>
 <p><strong><a href="/demos/engine-demo/">在独立页面打开 Demo，获得更大的操作空间</a></strong></p>
-<p>支持 WebGL 2 的现代浏览器即可使用。模型、贴图和 HDR 由浏览器在本地读取，不需要上传到博客服务器。</p>
+<p>支持 WebGL 2 的现代浏览器即可使用。模型、贴图和 HDR 由浏览器在本地读取，不需要上传到博客服务器。</p></div>
+            <a class="blog-read-more" href="/pbr-engine-demo/#more" rel="contents" aria-label="阅读全文 · 44-一个PBR引擎Demo">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
         
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/pbr-engine-demo/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/07/30/43-%E5%9F%BA%E7%A1%80%E7%9A%84pbr%E6%B8%B2%E6%9F%93%E5%BC%95%E6%93%8E%E7%A4%BA%E4%BE%8B/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/07/30/43-%E5%9F%BA%E7%A1%80%E7%9A%84pbr%E6%B8%B2%E6%9F%93%E5%BC%95%E6%93%8E%E7%A4%BA%E4%BE%8B/" class="post-title-link" itemprop="url">43-基础的pbr渲染引擎示例</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2026-07-30 11:02:59" itemprop="dateCreated datePublished" datetime="2026-07-30T11:02:59+08:00">2026-07-30</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-08-11 17:15:23" itemprop="dateModified" datetime="2026-08-11T17:15:23+08:00">2026-08-11</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>使用上一节教程的代码，我们做一个基础的pbr渲染引擎，我们希望他可以支持以下功能： 支持实时替换hdr 支持传入模型实时渲染，并设置贴图 支持实时调整模型的大小、旋转、缩放 支持查看渲染的过程（帧缓冲、法线等调试结果） 支持添加灯光和模型的简单动画 首先我们将之前的基础的代码进行了整理拆分，可以在这里获取。</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2026/07/30/43-%E5%9F%BA%E7%A1%80%E7%9A%84pbr%E6%B8%B2%E6%9F%93%E5%BC%95%E6%93%8E%E7%A4%BA%E4%BE%8B/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/07/24/42-%E9%95%9C%E9%9D%A2IBL/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/07/24/42-%E9%95%9C%E9%9D%A2IBL/" class="post-title-link" itemprop="url">42-镜面IBL</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2026-07-24 18:18:17" itemprop="dateCreated datePublished" datetime="2026-07-24T18:18:17+08:00">2026-07-24</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-07-29 18:46:36" itemprop="dateModified" datetime="2026-07-29T18:46:36+08:00">2026-07-29</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>在上一节教程中，我们预计算了辐照度图作为光照的间接漫反射部分，以将 PBR 与基于图像的照明相结合。在本教程中，我们将重点关注反射方程的镜面部分： 你会注意到 Cook-Torrance 镜面部分（乘以ks）在整个积分上不是常数，不仅受入射光方向影响，还受视角影响。如果试图解算所有入射光方向加所有可能的视角方向的积分，二者组合数会极其庞大，实时计算太昂贵。E…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2026/07/24/42-%E9%95%9C%E9%9D%A2IBL/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/07/17/41-%E6%BC%AB%E5%8F%8D%E5%B0%84%E8%BE%90%E7%85%A7%E5%BA%A6/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/07/17/41-%E6%BC%AB%E5%8F%8D%E5%B0%84%E8%BE%90%E7%85%A7%E5%BA%A6/" class="post-title-link" itemprop="url">41-漫反射辐照度</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2026-07-17 18:13:01" itemprop="dateCreated datePublished" datetime="2026-07-17T18:13:01+08:00">2026-07-17</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-07-24 17:51:17" itemprop="dateModified" datetime="2026-07-24T17:51:17+08:00">2026-07-24</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>基于图像的光照(Image based lighting, IBL)是一类光照技术的集合。其光源不是如前一节教程中描述的可分解的直接光源，而是将周围环境整体视为一个大光源。IBL 通常使用（取自现实世界或从3D场景生成的）环境立方体贴图 (Cubemap) ，我们可以将立方体贴图的每个像素视为光源，在渲染方程中直接使用它。这种方式可以有效地捕捉环境的全局光照…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2026/07/17/41-%E6%BC%AB%E5%8F%8D%E5%B0%84%E8%BE%90%E7%85%A7%E5%BA%A6/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/07/09/40-PBR%E5%85%89%E7%85%A7/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/07/09/40-PBR%E5%85%89%E7%85%A7/" class="post-title-link" itemprop="url">40-PBR光照</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2026-07-09 15:38:26" itemprop="dateCreated datePublished" datetime="2026-07-09T15:38:26+08:00">2026-07-09</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-07-17 18:11:38" itemprop="dateModified" datetime="2026-07-17T18:11:38+08:00">2026-07-17</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>在上一个教程中，我们讨论了一些PBR的基础知识。在本章节中，我们把重点放在将之前讨论的理论转化为实际的渲染器，这个渲染器将使用直接的（或解析的）光源：比如点光源，定向灯或聚光灯。 我们先来看看上一个章提到的反射方程的最终版： 我们大致上清楚这个反射方程在干什么，但我们仍然留有一些迷雾尚未揭开。比如说我们究竟将怎样表示场景上的辐照度(Irradiance),…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2026/07/09/40-PBR%E5%85%89%E7%85%A7/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/07/09/39-PBR%E7%90%86%E8%AE%BA/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/07/09/39-PBR%E7%90%86%E8%AE%BA/" class="post-title-link" itemprop="url">39-PBR理论</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2026-07-30T03:02:59.000Z">2026-07-30</time>
               
-
-              <time title="创建时间：2026-07-09 10:32:33 / 修改时间：15:36:48" itemprop="dateCreated datePublished" datetime="2026-07-09T10:32:33+08:00">2026-07-09</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>PBR，用更通俗一些的称呼是指基于物理的渲染(Physically Based Rendering)，它指的是一些在不同程度上都基于与现实世界的物理原理更相符的基本理论所构成的渲染技术的集合。正因为基于物理的渲染目的便是为了使用一种更符合物理学规律的方式来模拟光线，因此这种渲染方式与我们原来的Phong或者Blinn-Phong光照算法相比总体上看起来要更真…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2026/07/09/39-PBR%E7%90%86%E8%AE%BA/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/03/27/38-SSAO/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/03/27/38-SSAO/" class="post-title-link" itemprop="url">38-SSAO</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2026-03-27 17:12:31" itemprop="dateCreated datePublished" datetime="2026-03-27T17:12:31+08:00">2026-03-27</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-07-09 10:18:30" itemprop="dateModified" datetime="2026-07-09T10:18:30+08:00">2026-07-09</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>环境光照是我们加入场景总体光照中的一个固定光照常量，它被用来模拟光的**散射(Scattering)。在现实中，光线会以任意方向散射，它的强度是会一直改变的，所以间接被照到的那部分场景也应该有变化的强度，而不是一成不变的环境光。其中一种间接光照的模拟叫做环境光遮蔽(Ambient Occlusion)**，它的原理是通过将褶皱、孔洞和非常靠近的墙面变暗的方法…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2026/03/27/38-SSAO/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/03/19/37-%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/03/19/37-%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93/" class="post-title-link" itemprop="url">37-延迟渲染</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2026-03-19 18:30:49" itemprop="dateCreated datePublished" datetime="2026-03-19T18:30:49+08:00">2026-03-19</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2026-03-27 17:54:08" itemprop="dateModified" datetime="2026-03-27T17:54:08+08:00">2026-03-27</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>我们现在一直使用的光照方式叫做正向渲染(Forward Rendering)或者正向着色法(Forward Shading)，它是我们渲染物体的一种非常直接的方式，在场景中我们根据所有光源照亮一个物体，之后再渲染下一个物体，以此类推。它非常容易理解，也很容易实现，但是同时它对程序性能的影响也很大，因为对于每一个需要渲染的物体，程序都要对每一个光源每一个需要渲…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2026/03/19/37-%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/03/19/36-%E6%B3%9B%E5%85%89/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2026/03/19/36-%E6%B3%9B%E5%85%89/" class="post-title-link" itemprop="url">36-泛光</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
               
-
-              <time title="创建时间：2026-03-19 16:17:21 / 修改时间：18:30:16" itemprop="dateCreated datePublished" datetime="2026-03-19T16:17:21+08:00">2026-03-19</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
+            </div>
+            
+              <h3 class="blog-post-title"><a href="/2026/07/30/43-%E5%9F%BA%E7%A1%80%E7%9A%84pbr%E6%B8%B2%E6%9F%93%E5%BC%95%E6%93%8E%E7%A4%BA%E4%BE%8B/">43-基础的pbr渲染引擎示例</a></h3>
+            
+            <div class="blog-post-summary"><p>使用上一节教程的代码，我们做一个基础的pbr渲染引擎，我们希望他可以支持以下功能： 支持实时替换hdr 支持传入模型实时渲染，并设置贴图 支持实时调整模型的大小、旋转、缩放 支持查看渲染的过程（帧缓冲、法线等调试结果） 支持添加灯光和模型的简单动画 首先我们将之前的基础的代码进行了整理拆分，可以在这里获取。</p></div>
+            <a class="blog-read-more" href="/2026/07/30/43-%E5%9F%BA%E7%A1%80%E7%9A%84pbr%E6%B8%B2%E6%9F%93%E5%BC%95%E6%93%8E%E7%A4%BA%E4%BE%8B/" rel="contents" aria-label="阅读全文 · 43-基础的pbr渲染引擎示例">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2026-07-24T10:18:17.000Z">2026-07-24</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h3 class="blog-post-title"><a href="/2026/07/24/42-%E9%95%9C%E9%9D%A2IBL/">42-镜面IBL</a></h3>
+            
+            <div class="blog-post-summary"><p>在上一节教程中，我们预计算了辐照度图作为光照的间接漫反射部分，以将 PBR 与基于图像的照明相结合。在本教程中，我们将重点关注反射方程的镜面部分： 你会注意到 Cook-Torrance 镜面部分（乘以ks）在整个积分上不是常数，不仅受入射光方向影响，还受视角影响。如果试图解算所有入射光方向加所有可能的视角方向的积分，二者组合数会极其庞大，实时计算太昂贵。E…</p></div>
+            <a class="blog-read-more" href="/2026/07/24/42-%E9%95%9C%E9%9D%A2IBL/" rel="contents" aria-label="阅读全文 · 42-镜面IBL">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2026-07-17T10:13:01.000Z">2026-07-17</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h3 class="blog-post-title"><a href="/2026/07/17/41-%E6%BC%AB%E5%8F%8D%E5%B0%84%E8%BE%90%E7%85%A7%E5%BA%A6/">41-漫反射辐照度</a></h3>
+            
+            <div class="blog-post-summary"><p>基于图像的光照(Image based lighting, IBL)是一类光照技术的集合。其光源不是如前一节教程中描述的可分解的直接光源，而是将周围环境整体视为一个大光源。IBL 通常使用（取自现实世界或从3D场景生成的）环境立方体贴图 (Cubemap) ，我们可以将立方体贴图的每个像素视为光源，在渲染方程中直接使用它。这种方式可以有效地捕捉环境的全局光照…</p></div>
+            <a class="blog-read-more" href="/2026/07/17/41-%E6%BC%AB%E5%8F%8D%E5%B0%84%E8%BE%90%E7%85%A7%E5%BA%A6/" rel="contents" aria-label="阅读全文 · 41-漫反射辐照度">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2026-07-09T07:38:26.000Z">2026-07-09</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h3 class="blog-post-title"><a href="/2026/07/09/40-PBR%E5%85%89%E7%85%A7/">40-PBR光照</a></h3>
+            
+            <div class="blog-post-summary"><p>在上一个教程中，我们讨论了一些PBR的基础知识。在本章节中，我们把重点放在将之前讨论的理论转化为实际的渲染器，这个渲染器将使用直接的（或解析的）光源：比如点光源，定向灯或聚光灯。 我们先来看看上一个章提到的反射方程的最终版： 我们大致上清楚这个反射方程在干什么，但我们仍然留有一些迷雾尚未揭开。比如说我们究竟将怎样表示场景上的辐照度(Irradiance),…</p></div>
+            <a class="blog-read-more" href="/2026/07/09/40-PBR%E5%85%89%E7%85%A7/" rel="contents" aria-label="阅读全文 · 40-PBR光照">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2026-07-09T02:32:33.000Z">2026-07-09</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h3 class="blog-post-title"><a href="/2026/07/09/39-PBR%E7%90%86%E8%AE%BA/">39-PBR理论</a></h3>
+            
+            <div class="blog-post-summary"><p>PBR，用更通俗一些的称呼是指基于物理的渲染(Physically Based Rendering)，它指的是一些在不同程度上都基于与现实世界的物理原理更相符的基本理论所构成的渲染技术的集合。正因为基于物理的渲染目的便是为了使用一种更符合物理学规律的方式来模拟光线，因此这种渲染方式与我们原来的Phong或者Blinn-Phong光照算法相比总体上看起来要更真…</p></div>
+            <a class="blog-read-more" href="/2026/07/09/39-PBR%E7%90%86%E8%AE%BA/" rel="contents" aria-label="阅读全文 · 39-PBR理论">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2026-03-27T09:12:31.000Z">2026-03-27</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h3 class="blog-post-title"><a href="/2026/03/27/38-SSAO/">38-SSAO</a></h3>
+            
+            <div class="blog-post-summary"><p>环境光照是我们加入场景总体光照中的一个固定光照常量，它被用来模拟光的**散射(Scattering)。在现实中，光线会以任意方向散射，它的强度是会一直改变的，所以间接被照到的那部分场景也应该有变化的强度，而不是一成不变的环境光。其中一种间接光照的模拟叫做环境光遮蔽(Ambient Occlusion)**，它的原理是通过将褶皱、孔洞和非常靠近的墙面变暗的方法…</p></div>
+            <a class="blog-read-more" href="/2026/03/27/38-SSAO/" rel="contents" aria-label="阅读全文 · 38-SSAO">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2026-03-19T10:30:49.000Z">2026-03-19</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h3 class="blog-post-title"><a href="/2026/03/19/37-%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93/">37-延迟渲染</a></h3>
+            
+            <div class="blog-post-summary"><p>我们现在一直使用的光照方式叫做正向渲染(Forward Rendering)或者正向着色法(Forward Shading)，它是我们渲染物体的一种非常直接的方式，在场景中我们根据所有光源照亮一个物体，之后再渲染下一个物体，以此类推。它非常容易理解，也很容易实现，但是同时它对程序性能的影响也很大，因为对于每一个需要渲染的物体，程序都要对每一个光源每一个需要渲…</p></div>
+            <a class="blog-read-more" href="/2026/03/19/37-%E5%BB%B6%E8%BF%9F%E6%B8%B2%E6%9F%93/" rel="contents" aria-label="阅读全文 · 37-延迟渲染">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2026-03-19T08:17:21.000Z">2026-03-19</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h3 class="blog-post-title"><a href="/2026/03/19/36-%E6%B3%9B%E5%85%89/">36-泛光</a></h3>
+            
+            <div class="blog-post-summary"><p>明亮的光源和区域经常很难向观察者表达出来，因为显示器的亮度范围是有限的。一种在显示器上区分明亮光源的方式是使它们发出光芒，光芒从光源向四周发散。这有效地给观众一种这些光源或明亮的区域非常亮的错觉。（译注：这个问题的提出简单来说是为了解决这样的问题：例如有一张在阳光下的白纸，白纸在显示器上显示出是出白色，而前方的太阳也是纯白色的，所以基本上白纸和太阳就是一样的…</p></div>
+            <a class="blog-read-more" href="/2026/03/19/36-%E6%B3%9B%E5%85%89/" rel="contents" aria-label="阅读全文 · 36-泛光">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+      </div>
       
-          <p>明亮的光源和区域经常很难向观察者表达出来，因为显示器的亮度范围是有限的。一种在显示器上区分明亮光源的方式是使它们发出光芒，光芒从光源向四周发散。这有效地给观众一种这些光源或明亮的区域非常亮的错觉。（译注：这个问题的提出简单来说是为了解决这样的问题：例如有一张在阳光下的白纸，白纸在显示器上显示出是出白色，而前方的太阳也是纯白色的，所以基本上白纸和太阳就是一样的…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2026/03/19/36-%E6%B3%9B%E5%85%89/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
+        <nav class="blog-pagination" aria-label="文章分页">
+          <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><span class="space">&hellip;</span><a class="page-number" href="/page/7/">7</a><a class="extend next" rel="next" href="/page/2/">下一页</a>
+        </nav>
       
+    </section>
+    <aside class="blog-aside" aria-label="互动示例与主题">
+      <div class="blog-section-heading"><h2>互动示例</h2></div>
+      <a class="blog-aside-project" href="/demos/shadertoy-gallery/#008">
+        <img src="/blog-assets/shadertoy.webp" width="840" height="473" loading="lazy" alt="Shadertoy 示例 08 蓝铃花林">
+        <span class="blog-aside-caption"><span><strong>Shadertoy 示例集</strong><small>8 个可在浏览器运行的着色器</small></span><span class="blog-visual-icon" aria-hidden="true">↗</span></span>
+      </a>
+      <section class="blog-topics" aria-labelledby="blog-topics-title">
+        <h2 id="blog-topics-title">按主题浏览</h2>
+        <ul class="blog-topic-links">
+          <li><a href="/tags/OpenGL/">OpenGL</a></li>
+          <li><a href="/tags/PBR/">PBR</a></li>
+          <li><a href="/tags/Shader/">Shader</a></li>
+          <li><a href="/tags/GLSL/">GLSL</a></li>
+          <li><a href="/tags/DCC/">DCC</a></li>
+          <li><a href="/tags/Katana/">Katana</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  </main>
+  <footer class="blog-footer">
+    <div class="blog-wrap blog-footer-inner">
+      <div>
+        <a class="blog-footer-brand" href="/">OS's Blog</a>
+        <p>© 2023–2026 OSkirito</p>
+      </div>
+      <div class="blog-footer-links">
+        <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>
+        <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>
+        <a target="_blank" rel="noopener" href="https://theme-next.org/">NexT</a>
+      </div>
     </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-
-  
-  <nav class="pagination">
-    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><span class="space">&hellip;</span><a class="page-number" href="/page/7/">7</a><a class="extend next" rel="next" href="/page/2/"><i class="fa fa-angle-right" aria-label="下一页"></i></a>
-  </nav>
-
-
-
-          </div>
-          
-
-<script>
-  window.addEventListener('tabs:register', () => {
-    let { activeClass } = CONFIG.comments;
-    if (CONFIG.comments.storage) {
-      activeClass = localStorage.getItem('comments_active') || activeClass;
-    }
-    if (activeClass) {
-      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
-      if (activeTab) {
-        activeTab.click();
-      }
-    }
-  });
-  if (CONFIG.comments.storage) {
-    window.addEventListener('tabs:click', event => {
-      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
-      let commentClass = event.target.classList[1];
-      localStorage.setItem('comments_active', commentClass);
-    });
-  }
-</script>
-
-        </div>
-          
-  
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
-  </div>
-
-  <aside class="sidebar">
-    <div class="sidebar-inner">
-
-      <ul class="sidebar-nav motion-element">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <!--noindex-->
-      <div class="post-toc-wrap sidebar-panel">
-      </div>
-      <!--/noindex-->
-
-      <div class="site-overview-wrap sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="OSkirito"
-      src="/images/head_image.png">
-  <p class="site-author-name" itemprop="name">OSkirito</p>
-  <div class="site-description" itemprop="description">CG技术的记录与分享</div>
-</div>
-<div class="site-state-wrap motion-element">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives/">
-        
-          <span class="site-state-item-count">67</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-tags">
-            <a href="/tags/">
-          
-        <span class="site-state-item-count">33</span>
-        <span class="site-state-item-name">标签</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author motion-element">
-      <span class="links-of-author-item">
-        <a href="https://github.com/oskirito" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oskirito" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
-  </div>
-  <div class="cc-license motion-element" itemprop="license">
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
-  </div>
-
-
-
-      </div>
-
-    </div>
-  </aside>
-  <div id="sidebar-dimmer"></div>
-
-
-      </div>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 2023 – 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">OSkirito</span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
-  </div>
-
-        
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
-  </div>
-
-  
-  <script src="/lib/anime.min.js"></script>
-  <script src="/lib/velocity/velocity.min.js"></script>
-  <script src="/lib/velocity/velocity.ui.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-<script src="/js/motion.js"></script>
-
-
-<script src="/js/schemes/pisces.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  
-
+  </footer>
 </body>
 </html>

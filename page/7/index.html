@@ -1,814 +1,223 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#222">
-<meta name="generator" content="Hexo 5.4.2">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-
-<script id="hexo-configurations">
-    var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"example.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
-  </script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f0">
   <meta name="description" content="CG技术的记录与分享">
-<meta property="og:type" content="website">
-<meta property="og:title" content="OS&#39;s Blog">
-<meta property="og:url" content="http://example.com/page/7/index.html">
-<meta property="og:site_name" content="OS&#39;s Blog">
-<meta property="og:description" content="CG技术的记录与分享">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:author" content="OSkirito">
-<meta name="twitter:card" content="summary">
-
-<link rel="canonical" href="http://example.com/page/7/">
-
-
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : true,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
-</script>
-
-  <title>OS's Blog</title>
-  
-
-
-
-
-
-
-  <noscript>
-  <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
-  </style>
-</noscript>
-
+  <link rel="icon" href="/images/favicon-16x16-next.png" type="image/png">
+  <link rel="stylesheet" href="/css/blog-pages.css">
+  <title>文章 · 第 7 页 | OS's Blog</title>
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
+<body class="blog-pages">
+  <a class="blog-skip" href="#main-content">跳到内容</a>
+  <header class="blog-header">
+    <div class="blog-wrap blog-header-inner">
+      <a class="blog-brand" href="/">
+        <span class="blog-brand-mark" aria-hidden="true">OS</span>
+        <span>OS's Blog</span>
+      </a>
+      <nav class="blog-nav" aria-label="站点导航">
+        <a href="/" aria-current="location">首页</a>
+        <a href="/archives/">归档</a>
+        <a href="/tags/">标签</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <a class="blog-header-github" target="_blank" rel="noopener" href="https://github.com/OSkirito">GitHub <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">OS's Blog</h1>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-    </div>
-  </div>
-</div>
-
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/home/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">33</span></a>
-
-  </li>
-        <li class="menu-item menu-item-categories">
-
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">67</span></a>
-
-  </li>
-  </ul>
-</nav>
-
-
-
-
-</div>
-    </header>
-
+  </header>
+  <main class="blog-wrap" id="main-content" tabindex="-1">
     
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
-  </div>
+  
 
-
-    <main class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          
-
-          <div class="content index posts-expand">
+  <div class="blog-columns blog-columns-paged">
+    <section id="latest" aria-labelledby="blog-latest-title">
+      <div class="blog-section-heading">
+        
+          <h1 id="blog-latest-title">文章</h1>
+        
+        <a href="/archives/">查看归档 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="blog-post-list">
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-09-21T02:48:13.000Z">2023-09-21</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
             
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/09/21/00-%E5%9C%A8VScode%E4%B8%AD%E9%85%8D%E7%BD%AEOpenGL/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/09/21/00-%E5%9C%A8VScode%E4%B8%AD%E9%85%8D%E7%BD%AEOpenGL/" class="post-title-link" itemprop="url">00-00-在VScode中配置OpenGL</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2023-09-21 10:48:13" itemprop="dateCreated datePublished" datetime="2023-09-21T10:48:13+08:00">2023-09-21</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2023-11-29 17:45:15" itemprop="dateModified" datetime="2023-11-29T17:45:15+08:00">2023-11-29</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>首先下载[MinGW](MinGW - Minimalist GNU for Windows download | SourceForge.net) 下载文件后解压，双击运行guimain.exe文件 安装下列三个文件并更新配置</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/09/21/00-%E5%9C%A8VScode%E4%B8%AD%E9%85%8D%E7%BD%AEOpenGL/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/07/16/%E5%9C%A8UE%E4%B8%AD%E5%88%9B%E5%BB%BA%E5%8F%AF%E7%A7%BB%E5%8A%A8%E7%9A%84NPC/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/07/16/%E5%9C%A8UE%E4%B8%AD%E5%88%9B%E5%BB%BA%E5%8F%AF%E7%A7%BB%E5%8A%A8%E7%9A%84NPC/" class="post-title-link" itemprop="url">在UE中创建可移动的NPC</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2023-07-16 14:24:16" itemprop="dateCreated datePublished" datetime="2023-07-16T14:24:16+08:00">2023-07-16</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2023-09-21 22:49:59" itemprop="dateModified" datetime="2023-09-21T22:49:59+08:00">2023-09-21</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>1.使用蓝图 添加一个导航网格边界体积（P可以显示或隐藏区域），缩放至场景大小，作为AI活动区域 项目设置中可设置导航网格的生成方式</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/07/16/%E5%9C%A8UE%E4%B8%AD%E5%88%9B%E5%BB%BA%E5%8F%AF%E7%A7%BB%E5%8A%A8%E7%9A%84NPC/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/05/31/Maya%E4%B8%AD%E5%88%9B%E5%BB%BA%E5%B9%B6%E4%BD%BF%E7%94%A8%E5%BC%A0%E5%8A%9B%E5%9B%BE/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/05/31/Maya%E4%B8%AD%E5%88%9B%E5%BB%BA%E5%B9%B6%E4%BD%BF%E7%94%A8%E5%BC%A0%E5%8A%9B%E5%9B%BE/" class="post-title-link" itemprop="url">Maya中创建并使用张力图</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
+              <h2 class="blog-post-title"><a href="/2023/09/21/00-%E5%9C%A8VScode%E4%B8%AD%E9%85%8D%E7%BD%AEOpenGL/">00-00-在VScode中配置OpenGL</a></h2>
+            
+            <div class="blog-post-summary"><p>首先下载[MinGW](MinGW - Minimalist GNU for Windows download | SourceForge.net) 下载文件后解压，双击运行guimain.exe文件 安装下列三个文件并更新配置</p></div>
+            <a class="blog-read-more" href="/2023/09/21/00-%E5%9C%A8VScode%E4%B8%AD%E9%85%8D%E7%BD%AEOpenGL/" rel="contents" aria-label="阅读全文 · 00-00-在VScode中配置OpenGL">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-07-16T06:24:16.000Z">2023-07-16</time>
               
-
-              <time title="创建时间：2023-05-31 17:16:44 / 修改时间：18:12:02" itemprop="dateCreated datePublished" datetime="2023-05-31T17:16:44+08:00">2023-05-31</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>张力图是反映模型表面张力变化的图，用于反映模型表面拉伸和挤压的变化，其原理是通过对比一个模型变化前后的面积，判断该处是拉伸还是挤压。 以下是相关代码（仅作学习分享，源代码地址：GitHub - wiremas&#x2F;tension: tension map node for Maya） 使用方法：</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/05/31/Maya%E4%B8%AD%E5%88%9B%E5%BB%BA%E5%B9%B6%E4%BD%BF%E7%94%A8%E5%BC%A0%E5%8A%9B%E5%9B%BE/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/05/22/Maya%E4%B8%AD%E5%AE%9E%E7%8E%B0%E7%AE%80%E5%8D%95%E7%9A%84%E8%A4%B6%E7%9A%B1%E7%BA%B9%E7%90%86%E5%8F%98%E5%8C%96/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/05/22/Maya%E4%B8%AD%E5%AE%9E%E7%8E%B0%E7%AE%80%E5%8D%95%E7%9A%84%E8%A4%B6%E7%9A%B1%E7%BA%B9%E7%90%86%E5%8F%98%E5%8C%96/" class="post-title-link" itemprop="url">Maya中实现简单的褶皱纹理变化</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/UE/">UE</a>
+                  
+                    <a href="/tags/AI/">AI</a>
+                  
+                </div>
               
-
-              <time title="创建时间：2023-05-22 10:22:35 / 修改时间：10:23:53" itemprop="dateCreated datePublished" datetime="2023-05-22T10:22:35+08:00">2023-05-22</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>首先准备好需要的贴图（此处使用抬眉皱纹演示，中性表情和抬眉表情的颜色贴图及法线，左右眉蒙版） 打开含有绑定完好角色的Maya文件，选择头部模型创建两个属性（设置属性名称、类型、最大最小值、默认值） 打开关键帧驱动窗口，设置相应的驱动范围（最小值k一下，最大值k一下）</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/05/22/Maya%E4%B8%AD%E5%AE%9E%E7%8E%B0%E7%AE%80%E5%8D%95%E7%9A%84%E8%A4%B6%E7%9A%B1%E7%BA%B9%E7%90%86%E5%8F%98%E5%8C%96/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/05/21/%E5%9C%A8UE%E4%B8%AD%E4%BD%BF%E7%94%A8UI%E5%88%B6%E4%BD%9C%E8%BF%87%E5%9C%BA%E5%8A%A8%E7%94%BB/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/05/21/%E5%9C%A8UE%E4%B8%AD%E4%BD%BF%E7%94%A8UI%E5%88%B6%E4%BD%9C%E8%BF%87%E5%9C%BA%E5%8A%A8%E7%94%BB/" class="post-title-link" itemprop="url">在UE中使用UI制作过场动画</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/07/16/%E5%9C%A8UE%E4%B8%AD%E5%88%9B%E5%BB%BA%E5%8F%AF%E7%A7%BB%E5%8A%A8%E7%9A%84NPC/">在UE中创建可移动的NPC</a></h2>
+            
+            <div class="blog-post-summary"><p>1.使用蓝图 添加一个导航网格边界体积（P可以显示或隐藏区域），缩放至场景大小，作为AI活动区域 项目设置中可设置导航网格的生成方式</p></div>
+            <a class="blog-read-more" href="/2023/07/16/%E5%9C%A8UE%E4%B8%AD%E5%88%9B%E5%BB%BA%E5%8F%AF%E7%A7%BB%E5%8A%A8%E7%9A%84NPC/" rel="contents" aria-label="阅读全文 · 在UE中创建可移动的NPC">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-05-31T09:16:44.000Z">2023-05-31</time>
               
-
-              <time title="创建时间：2023-05-21 12:53:36 / 修改时间：17:50:33" itemprop="dateCreated datePublished" datetime="2023-05-21T12:53:36+08:00">2023-05-21</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>创建一个媒体播放器，勾选创建媒体纹理 创建文件媒体源和媒体播放列表，进行相应的设置 创建一个材质，进行设置后，将媒体纹理连接到基础颜色</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/05/21/%E5%9C%A8UE%E4%B8%AD%E4%BD%BF%E7%94%A8UI%E5%88%B6%E4%BD%9C%E8%BF%87%E5%9C%BA%E5%8A%A8%E7%94%BB/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/05/05/Fundamentals%20Of%20Computer%20Graphics%204th/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/05/05/Fundamentals%20Of%20Computer%20Graphics%204th/" class="post-title-link" itemprop="url">Fundamentals Of Computer Graphics 4th</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2023-05-05 19:38:19" itemprop="dateCreated datePublished" datetime="2023-05-05T19:38:19+08:00">2023-05-05</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2023-05-21 17:52:37" itemprop="dateModified" datetime="2023-05-21T17:52:37+08:00">2023-05-21</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>1 Introduction 介绍 Graphics Areas 图形领域 大多数从业人员认同的主要领域：</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/05/05/Fundamentals%20Of%20Computer%20Graphics%204th/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/05/05/Real-Time%20Rendering%204th%20edition/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/05/05/Real-Time%20Rendering%204th%20edition/" class="post-title-link" itemprop="url">Real-Time Rendering 4th edition</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2023-05-05 14:15:51" itemprop="dateCreated datePublished" datetime="2023-05-05T14:15:51+08:00">2023-05-05</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2023-05-21 17:52:18" itemprop="dateModified" datetime="2023-05-21T17:52:18+08:00">2023-05-21</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>1 Introduction 介绍 Contents Overview 内容概述 Notation and Definitions 符号和定义</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/05/05/Real-Time%20Rendering%204th%20edition/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-
-  
-  <nav class="pagination">
-    <a class="extend prev" rel="prev" href="/page/6/"><i class="fa fa-angle-left" aria-label="上一页"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/6/">6</a><span class="page-number current">7</span>
-  </nav>
-
-
-
-          </div>
-          
-
-<script>
-  window.addEventListener('tabs:register', () => {
-    let { activeClass } = CONFIG.comments;
-    if (CONFIG.comments.storage) {
-      activeClass = localStorage.getItem('comments_active') || activeClass;
-    }
-    if (activeClass) {
-      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
-      if (activeTab) {
-        activeTab.click();
-      }
-    }
-  });
-  if (CONFIG.comments.storage) {
-    window.addEventListener('tabs:click', event => {
-      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
-      let commentClass = event.target.classList[1];
-      localStorage.setItem('comments_active', commentClass);
-    });
-  }
-</script>
-
-        </div>
-          
-  
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
-  </div>
-
-  <aside class="sidebar">
-    <div class="sidebar-inner">
-
-      <ul class="sidebar-nav motion-element">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <!--noindex-->
-      <div class="post-toc-wrap sidebar-panel">
-      </div>
-      <!--/noindex-->
-
-      <div class="site-overview-wrap sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="OSkirito"
-      src="/images/head_image.png">
-  <p class="site-author-name" itemprop="name">OSkirito</p>
-  <div class="site-description" itemprop="description">CG技术的记录与分享</div>
-</div>
-<div class="site-state-wrap motion-element">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives/">
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/Python/">Python</a>
+                  
+                    <a href="/tags/%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/">技术分享</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/05/31/Maya%E4%B8%AD%E5%88%9B%E5%BB%BA%E5%B9%B6%E4%BD%BF%E7%94%A8%E5%BC%A0%E5%8A%9B%E5%9B%BE/">Maya中创建并使用张力图</a></h2>
+            
+            <div class="blog-post-summary"><p>张力图是反映模型表面张力变化的图，用于反映模型表面拉伸和挤压的变化，其原理是通过对比一个模型变化前后的面积，判断该处是拉伸还是挤压。 以下是相关代码（仅作学习分享，源代码地址：GitHub - wiremas&#x2F;tension: tension map node for Maya） 使用方法：</p></div>
+            <a class="blog-read-more" href="/2023/05/31/Maya%E4%B8%AD%E5%88%9B%E5%BB%BA%E5%B9%B6%E4%BD%BF%E7%94%A8%E5%BC%A0%E5%8A%9B%E5%9B%BE/" rel="contents" aria-label="阅读全文 · Maya中创建并使用张力图">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
         
-          <span class="site-state-item-count">67</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-05-22T02:22:35.000Z">2023-05-22</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/Maya/">Maya</a>
+                  
+                    <a href="/tags/Arnold/">Arnold</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/05/22/Maya%E4%B8%AD%E5%AE%9E%E7%8E%B0%E7%AE%80%E5%8D%95%E7%9A%84%E8%A4%B6%E7%9A%B1%E7%BA%B9%E7%90%86%E5%8F%98%E5%8C%96/">Maya中实现简单的褶皱纹理变化</a></h2>
+            
+            <div class="blog-post-summary"><p>首先准备好需要的贴图（此处使用抬眉皱纹演示，中性表情和抬眉表情的颜色贴图及法线，左右眉蒙版） 打开含有绑定完好角色的Maya文件，选择头部模型创建两个属性（设置属性名称、类型、最大最小值、默认值） 打开关键帧驱动窗口，设置相应的驱动范围（最小值k一下，最大值k一下）</p></div>
+            <a class="blog-read-more" href="/2023/05/22/Maya%E4%B8%AD%E5%AE%9E%E7%8E%B0%E7%AE%80%E5%8D%95%E7%9A%84%E8%A4%B6%E7%9A%B1%E7%BA%B9%E7%90%86%E5%8F%98%E5%8C%96/" rel="contents" aria-label="阅读全文 · Maya中实现简单的褶皱纹理变化">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-05-21T04:53:36.000Z">2023-05-21</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/UE/">UE</a>
+                  
+                    <a href="/tags/UMG/">UMG</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/05/21/%E5%9C%A8UE%E4%B8%AD%E4%BD%BF%E7%94%A8UI%E5%88%B6%E4%BD%9C%E8%BF%87%E5%9C%BA%E5%8A%A8%E7%94%BB/">在UE中使用UI制作过场动画</a></h2>
+            
+            <div class="blog-post-summary"><p>创建一个媒体播放器，勾选创建媒体纹理 创建文件媒体源和媒体播放列表，进行相应的设置 创建一个材质，进行设置后，将媒体纹理连接到基础颜色</p></div>
+            <a class="blog-read-more" href="/2023/05/21/%E5%9C%A8UE%E4%B8%AD%E4%BD%BF%E7%94%A8UI%E5%88%B6%E4%BD%9C%E8%BF%87%E5%9C%BA%E5%8A%A8%E7%94%BB/" rel="contents" aria-label="阅读全文 · 在UE中使用UI制作过场动画">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-05-05T11:38:19.631Z">2023-05-05</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/05/05/Fundamentals%20Of%20Computer%20Graphics%204th/">Fundamentals Of Computer Graphics 4th</a></h2>
+            
+            <div class="blog-post-summary"><p>1 Introduction 介绍 Graphics Areas 图形领域 大多数从业人员认同的主要领域：</p></div>
+            <a class="blog-read-more" href="/2023/05/05/Fundamentals%20Of%20Computer%20Graphics%204th/" rel="contents" aria-label="阅读全文 · Fundamentals Of Computer Graphics 4th">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-05-05T06:15:51.730Z">2023-05-05</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/%E5%AE%9E%E6%97%B6%E6%B8%B2%E6%9F%93/">实时渲染</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/05/05/Real-Time%20Rendering%204th%20edition/">Real-Time Rendering 4th edition</a></h2>
+            
+            <div class="blog-post-summary"><p>1 Introduction 介绍 Contents Overview 内容概述 Notation and Definitions 符号和定义</p></div>
+            <a class="blog-read-more" href="/2023/05/05/Real-Time%20Rendering%204th%20edition/" rel="contents" aria-label="阅读全文 · Real-Time Rendering 4th edition">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
       </div>
-      <div class="site-state-item site-state-tags">
-            <a href="/tags/">
-          
-        <span class="site-state-item-count">33</span>
-        <span class="site-state-item-name">标签</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author motion-element">
-      <span class="links-of-author-item">
-        <a href="https://github.com/oskirito" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oskirito" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
+      
+        <nav class="blog-pagination" aria-label="文章分页">
+          <a class="extend prev" rel="prev" href="/page/6/">上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/5/">5</a><a class="page-number" href="/page/6/">6</a><span class="page-number current">7</span>
+        </nav>
+      
+    </section>
+    <aside class="blog-aside" aria-label="互动示例与主题">
+      <div class="blog-section-heading"><h2>互动示例</h2></div>
+      <a class="blog-aside-project" href="/demos/shadertoy-gallery/#008">
+        <img src="/blog-assets/shadertoy.webp" width="840" height="473" loading="lazy" alt="Shadertoy 示例 08 蓝铃花林">
+        <span class="blog-aside-caption"><span><strong>Shadertoy 示例集</strong><small>8 个可在浏览器运行的着色器</small></span><span class="blog-visual-icon" aria-hidden="true">↗</span></span>
+      </a>
+      <section class="blog-topics" aria-labelledby="blog-topics-title">
+        <h2 id="blog-topics-title">按主题浏览</h2>
+        <ul class="blog-topic-links">
+          <li><a href="/tags/OpenGL/">OpenGL</a></li>
+          <li><a href="/tags/PBR/">PBR</a></li>
+          <li><a href="/tags/Shader/">Shader</a></li>
+          <li><a href="/tags/GLSL/">GLSL</a></li>
+          <li><a href="/tags/DCC/">DCC</a></li>
+          <li><a href="/tags/Katana/">Katana</a></li>
+        </ul>
+      </section>
+    </aside>
   </div>
-  <div class="cc-license motion-element" itemprop="license">
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
-  </div>
 
-
-
+  </main>
+  <footer class="blog-footer">
+    <div class="blog-wrap blog-footer-inner">
+      <div>
+        <a class="blog-footer-brand" href="/">OS's Blog</a>
+        <p>© 2023–2026 OSkirito</p>
       </div>
-
+      <div class="blog-footer-links">
+        <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>
+        <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>
+        <a target="_blank" rel="noopener" href="https://theme-next.org/">NexT</a>
+      </div>
     </div>
-  </aside>
-  <div id="sidebar-dimmer"></div>
-
-
-      </div>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 2023 – 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">OSkirito</span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
-  </div>
-
-        
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
-  </div>
-
-  
-  <script src="/lib/anime.min.js"></script>
-  <script src="/lib/velocity/velocity.min.js"></script>
-  <script src="/lib/velocity/velocity.ui.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-<script src="/js/motion.js"></script>
-
-
-<script src="/js/schemes/pisces.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  
-
+  </footer>
 </body>
 </html>

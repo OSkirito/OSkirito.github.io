@@ -1,1039 +1,285 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
-<meta name="theme-color" content="#222">
-<meta name="generator" content="Hexo 5.4.2">
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-<link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
-
-<script id="hexo-configurations">
-    var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"example.com","root":"/","scheme":"Pisces","version":"7.8.0","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
-  </script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f0">
   <meta name="description" content="CG技术的记录与分享">
-<meta property="og:type" content="website">
-<meta property="og:title" content="OS&#39;s Blog">
-<meta property="og:url" content="http://example.com/page/5/index.html">
-<meta property="og:site_name" content="OS&#39;s Blog">
-<meta property="og:description" content="CG技术的记录与分享">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:author" content="OSkirito">
-<meta name="twitter:card" content="summary">
-
-<link rel="canonical" href="http://example.com/page/5/">
-
-
-<script id="page-configurations">
-  // https://hexo.io/docs/variables.html
-  CONFIG.page = {
-    sidebar: "",
-    isHome : true,
-    isPost : false,
-    lang   : 'zh-CN'
-  };
-</script>
-
-  <title>OS's Blog</title>
-  
-
-
-
-
-
-
-  <noscript>
-  <style>
-  .use-motion .brand,
-  .use-motion .menu-item,
-  .sidebar-inner,
-  .use-motion .post-block,
-  .use-motion .pagination,
-  .use-motion .comments,
-  .use-motion .post-header,
-  .use-motion .post-body,
-  .use-motion .collection-header { opacity: initial; }
-
-  .use-motion .site-title,
-  .use-motion .site-subtitle {
-    opacity: initial;
-    top: initial;
-  }
-
-  .use-motion .logo-line-before i { left: initial; }
-  .use-motion .logo-line-after i { right: initial; }
-  </style>
-</noscript>
-
+  <link rel="icon" href="/images/favicon-16x16-next.png" type="image/png">
+  <link rel="stylesheet" href="/css/blog-pages.css">
+  <title>文章 · 第 5 页 | OS's Blog</title>
 </head>
-
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
+<body class="blog-pages">
+  <a class="blog-skip" href="#main-content">跳到内容</a>
+  <header class="blog-header">
+    <div class="blog-wrap blog-header-inner">
+      <a class="blog-brand" href="/">
+        <span class="blog-brand-mark" aria-hidden="true">OS</span>
+        <span>OS's Blog</span>
+      </a>
+      <nav class="blog-nav" aria-label="站点导航">
+        <a href="/" aria-current="location">首页</a>
+        <a href="/archives/">归档</a>
+        <a href="/tags/">标签</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <a class="blog-header-github" target="_blank" rel="noopener" href="https://github.com/OSkirito">GitHub <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">OS's Blog</h1>
-      <span class="logo-line-after"><i></i></span>
-    </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-    </div>
-  </div>
-</div>
-
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/home/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">33</span></a>
-
-  </li>
-        <li class="menu-item menu-item-categories">
-
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">67</span></a>
-
-  </li>
-  </ul>
-</nav>
-
-
-
-
-</div>
-    </header>
-
+  </header>
+  <main class="blog-wrap" id="main-content" tabindex="-1">
     
-  <div class="back-to-top">
-    <i class="fa fa-arrow-up"></i>
-    <span>0%</span>
-  </div>
-
-
-    <main class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          
-
-          <div class="content index posts-expand">
-            
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/01/02/11-%E5%9C%A8VScode%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%91%84%E5%83%8F%E6%9C%BA%E7%B1%BB/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/01/02/11-%E5%9C%A8VScode%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%91%84%E5%83%8F%E6%9C%BA%E7%B1%BB/" class="post-title-link" itemprop="url">11-在VScode中使用摄像机类</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-01-02 18:15:50" itemprop="dateCreated datePublished" datetime="2024-01-02T18:15:50+08:00">2024-01-02</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-01-03 16:16:52" itemprop="dateModified" datetime="2024-01-03T16:16:52+08:00">2024-01-03</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>将摄像机类添加到项目中： 创建摄像机： 修改观察矩阵及投影矩阵：</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/01/02/11-%E5%9C%A8VScode%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%91%84%E5%83%8F%E6%9C%BA%E7%B1%BB/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
   
 
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/01/02/10-%E5%9C%A8OpenGL%E4%B8%AD%E5%88%9B%E5%BB%BA%E6%91%84%E5%83%8F%E6%9C%BA/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2024/01/02/10-%E5%9C%A8OpenGL%E4%B8%AD%E5%88%9B%E5%BB%BA%E6%91%84%E5%83%8F%E6%9C%BA/" class="post-title-link" itemprop="url">10-在OpenGL中创建摄像机</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2024-01-02 13:38:55" itemprop="dateCreated datePublished" datetime="2024-01-02T13:38:55+08:00">2024-01-02</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-11 18:37:31" itemprop="dateModified" datetime="2024-09-11T18:37:31+08:00">2024-09-11</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>基础的摄像机 当讨论摄像机&#x2F;观察空间的时候，是在讨论以摄像机的视角作为场景原点时场景中所有的顶点坐标：观察矩阵把所有的世界坐标变换为相对于摄像机位置与方向的观察坐标。要定义一个摄像机，需要它在世界空间中的位置、观察的方向、一个指向它右侧的向量以及一个指向它上方的向量。 摄像机位置</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2024/01/02/10-%E5%9C%A8OpenGL%E4%B8%AD%E5%88%9B%E5%BB%BA%E6%91%84%E5%83%8F%E6%9C%BA/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/12/28/09-%E5%9C%A8OpenGL%E4%B8%AD%E4%BD%BF%E7%94%A8imgui%E8%B0%83%E6%95%B4%E5%8F%82%E6%95%B0/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/12/28/09-%E5%9C%A8OpenGL%E4%B8%AD%E4%BD%BF%E7%94%A8imgui%E8%B0%83%E6%95%B4%E5%8F%82%E6%95%B0/" class="post-title-link" itemprop="url">09-在OpenGL中使用imgui调整参数</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2023-12-28 17:55:41" itemprop="dateCreated datePublished" datetime="2023-12-28T17:55:41+08:00">2023-12-28</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2023-12-29 12:27:57" itemprop="dateModified" datetime="2023-12-29T12:27:57+08:00">2023-12-29</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>下载imgui或直接导入代码包imgui.rar 解压文件拷贝相应代码到项目中 在Makefile中增加配置：</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/12/28/09-%E5%9C%A8OpenGL%E4%B8%AD%E4%BD%BF%E7%94%A8imgui%E8%B0%83%E6%95%B4%E5%8F%82%E6%95%B0/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/12/22/08-OpenGL%E7%9A%84%E5%9D%90%E6%A0%87%E7%A9%BA%E9%97%B4/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/12/22/08-OpenGL%E7%9A%84%E5%9D%90%E6%A0%87%E7%A9%BA%E9%97%B4/" class="post-title-link" itemprop="url">08-OpenGL的坐标空间</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2023-12-22 17:28:03" itemprop="dateCreated datePublished" datetime="2023-12-22T17:28:03+08:00">2023-12-22</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-11 18:24:38" itemprop="dateModified" datetime="2024-09-11T18:24:38+08:00">2024-09-11</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>基础知识 OpenGL希望在每次顶点着色器运行后，可见的所有顶点都为标准化设备坐标(Normalized Device Coordinate, NDC)。也就是说，每个顶点的x，y，z坐标都应该在-1.0到1.0之间，超出这个坐标范围的顶点都将不可见。通常我们会设定一个坐标的范围，之后再在顶点着色器中将这些坐标变换为标准化设备坐标。然后将这些标准化设备坐标传…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/12/22/08-OpenGL%E7%9A%84%E5%9D%90%E6%A0%87%E7%A9%BA%E9%97%B4/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/12/16/07-%E4%BD%BF%E7%94%A8GLM%E8%BF%9B%E8%A1%8C%E5%8F%98%E6%8D%A2/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/12/16/07-%E4%BD%BF%E7%94%A8GLM%E8%BF%9B%E8%A1%8C%E5%8F%98%E6%8D%A2/" class="post-title-link" itemprop="url">07-使用GLM进行变换</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2023-12-16 13:49:56" itemprop="dateCreated datePublished" datetime="2023-12-16T13:49:56+08:00">2023-12-16</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2023-12-27 18:15:28" itemprop="dateModified" datetime="2023-12-27T18:15:28+08:00">2023-12-27</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>OpenGL没有自带矩阵和向量的库，所以必须定义相关的数学类和函数。有一个专门为OpenGL量身定做的数学库，那就是GLM。GLM是OpenGL Mathematics的缩写，它是一个只有头文件的库，不用链接和编译。下载GLM，并在项目中导入。 使我们之前创建的图形沿着z轴旋转，修改着色器： 顶点着色器：</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/12/16/07-%E4%BD%BF%E7%94%A8GLM%E8%BF%9B%E8%A1%8C%E5%8F%98%E6%8D%A2/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/12/11/5-1-VisualStudioo%E4%B8%AD%E6%8A%BD%E8%B1%A1%E7%BA%B9%E7%90%86%E7%B1%BB/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/12/11/5-1-VisualStudioo%E4%B8%AD%E6%8A%BD%E8%B1%A1%E7%BA%B9%E7%90%86%E7%B1%BB/" class="post-title-link" itemprop="url">5-1-VisualStudioo中抽象纹理类</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2023-12-11 20:37:09" itemprop="dateCreated datePublished" datetime="2023-12-11T20:37:09+08:00">2023-12-11</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2023-12-12 00:13:01" itemprop="dateModified" datetime="2023-12-12T00:13:01+08:00">2023-12-12</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>在项目中添加stb_image.h 在源文件中添加代码，运行编译： 创建纹理类的头文件和cpp源文件：</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/12/11/5-1-VisualStudioo%E4%B8%AD%E6%8A%BD%E8%B1%A1%E7%BA%B9%E7%90%86%E7%B1%BB/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/12/09/06-OpenGL%E4%B8%AD%E7%9A%84%E7%BA%B9%E7%90%86/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/12/09/06-OpenGL%E4%B8%AD%E7%9A%84%E7%BA%B9%E7%90%86/" class="post-title-link" itemprop="url">06-OpenGL中的纹理</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2023-12-09 13:45:12" itemprop="dateCreated datePublished" datetime="2023-12-09T13:45:12+08:00">2023-12-09</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2024-09-11 18:00:20" itemprop="dateModified" datetime="2024-09-11T18:00:20+08:00">2024-09-11</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>为了把纹理映射(Map)到三角形上，需要指定三角形的每个顶点各自对应纹理的哪个部分。这样每个顶点就会关联着一个纹理坐标(Texture Coordinate)，用来标明该从纹理图像的哪个部分采样。之后在图形的其它片段上进行片段插值(Fragment Interpolation)。 纹理坐标在x和y轴上，范围为0到1之间（使用的是2D纹理图像）。用纹理坐标获取…</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/12/09/06-OpenGL%E4%B8%AD%E7%9A%84%E7%BA%B9%E7%90%86/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/12/01/4-1-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E6%B8%B2%E6%9F%93%E5%99%A8/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/12/01/4-1-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E6%B8%B2%E6%9F%93%E5%99%A8/" class="post-title-link" itemprop="url">4-1-VisualStudio中抽象渲染器</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2023-12-01 18:24:52" itemprop="dateCreated datePublished" datetime="2023-12-01T18:24:52+08:00">2023-12-01</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2023-12-08 18:13:34" itemprop="dateModified" datetime="2023-12-08T18:13:34+08:00">2023-12-08</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>修改VertexArray的头文件和cpp源文件： 修改Render类的头文件和cpp源文件： 修改主程序cpp源文件：</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/12/01/4-1-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E6%B8%B2%E6%9F%93%E5%99%A8/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/12/01/3-1-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E7%9D%80%E8%89%B2%E5%99%A8/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/12/01/3-1-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E7%9D%80%E8%89%B2%E5%99%A8/" class="post-title-link" itemprop="url">3-1-VisualStudio中抽象着色器</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
+  <div class="blog-columns blog-columns-paged">
+    <section id="latest" aria-labelledby="blog-latest-title">
+      <div class="blog-section-heading">
+        
+          <h1 id="blog-latest-title">文章</h1>
+        
+        <a href="/archives/">查看归档 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="blog-post-list">
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-01-02T10:15:50.000Z">2024-01-02</time>
               
-
-              <time title="创建时间：2023-12-01 17:01:15 / 修改时间：17:53:17" itemprop="dateCreated datePublished" datetime="2023-12-01T17:01:15+08:00">2023-12-01</time>
-            </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2024/01/02/11-%E5%9C%A8VScode%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%91%84%E5%83%8F%E6%9C%BA%E7%B1%BB/">11-在VScode中使用摄像机类</a></h2>
+            
+            <div class="blog-post-summary"><p>将摄像机类添加到项目中： 创建摄像机： 修改观察矩阵及投影矩阵：</p></div>
+            <a class="blog-read-more" href="/2024/01/02/11-%E5%9C%A8VScode%E4%B8%AD%E4%BD%BF%E7%94%A8%E6%91%84%E5%83%8F%E6%9C%BA%E7%B1%BB/" rel="contents" aria-label="阅读全文 · 11-在VScode中使用摄像机类">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2024-01-02T05:38:55.000Z">2024-01-02</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2024/01/02/10-%E5%9C%A8OpenGL%E4%B8%AD%E5%88%9B%E5%BB%BA%E6%91%84%E5%83%8F%E6%9C%BA/">10-在OpenGL中创建摄像机</a></h2>
+            
+            <div class="blog-post-summary"><p>基础的摄像机 当讨论摄像机&#x2F;观察空间的时候，是在讨论以摄像机的视角作为场景原点时场景中所有的顶点坐标：观察矩阵把所有的世界坐标变换为相对于摄像机位置与方向的观察坐标。要定义一个摄像机，需要它在世界空间中的位置、观察的方向、一个指向它右侧的向量以及一个指向它上方的向量。 摄像机位置</p></div>
+            <a class="blog-read-more" href="/2024/01/02/10-%E5%9C%A8OpenGL%E4%B8%AD%E5%88%9B%E5%BB%BA%E6%91%84%E5%83%8F%E6%9C%BA/" rel="contents" aria-label="阅读全文 · 10-在OpenGL中创建摄像机">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-12-28T09:55:41.000Z">2023-12-28</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/12/28/09-%E5%9C%A8OpenGL%E4%B8%AD%E4%BD%BF%E7%94%A8imgui%E8%B0%83%E6%95%B4%E5%8F%82%E6%95%B0/">09-在OpenGL中使用imgui调整参数</a></h2>
+            
+            <div class="blog-post-summary"><p>下载imgui或直接导入代码包imgui.rar 解压文件拷贝相应代码到项目中 在Makefile中增加配置：</p></div>
+            <a class="blog-read-more" href="/2023/12/28/09-%E5%9C%A8OpenGL%E4%B8%AD%E4%BD%BF%E7%94%A8imgui%E8%B0%83%E6%95%B4%E5%8F%82%E6%95%B0/" rel="contents" aria-label="阅读全文 · 09-在OpenGL中使用imgui调整参数">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-12-22T09:28:03.000Z">2023-12-22</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/12/22/08-OpenGL%E7%9A%84%E5%9D%90%E6%A0%87%E7%A9%BA%E9%97%B4/">08-OpenGL的坐标空间</a></h2>
+            
+            <div class="blog-post-summary"><p>基础知识 OpenGL希望在每次顶点着色器运行后，可见的所有顶点都为标准化设备坐标(Normalized Device Coordinate, NDC)。也就是说，每个顶点的x，y，z坐标都应该在-1.0到1.0之间，超出这个坐标范围的顶点都将不可见。通常我们会设定一个坐标的范围，之后再在顶点着色器中将这些坐标变换为标准化设备坐标。然后将这些标准化设备坐标传…</p></div>
+            <a class="blog-read-more" href="/2023/12/22/08-OpenGL%E7%9A%84%E5%9D%90%E6%A0%87%E7%A9%BA%E9%97%B4/" rel="contents" aria-label="阅读全文 · 08-OpenGL的坐标空间">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-12-16T05:49:56.000Z">2023-12-16</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/12/16/07-%E4%BD%BF%E7%94%A8GLM%E8%BF%9B%E8%A1%8C%E5%8F%98%E6%8D%A2/">07-使用GLM进行变换</a></h2>
+            
+            <div class="blog-post-summary"><p>OpenGL没有自带矩阵和向量的库，所以必须定义相关的数学类和函数。有一个专门为OpenGL量身定做的数学库，那就是GLM。GLM是OpenGL Mathematics的缩写，它是一个只有头文件的库，不用链接和编译。下载GLM，并在项目中导入。 使我们之前创建的图形沿着z轴旋转，修改着色器： 顶点着色器：</p></div>
+            <a class="blog-read-more" href="/2023/12/16/07-%E4%BD%BF%E7%94%A8GLM%E8%BF%9B%E8%A1%8C%E5%8F%98%E6%8D%A2/" rel="contents" aria-label="阅读全文 · 07-使用GLM进行变换">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-12-11T12:37:09.000Z">2023-12-11</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/12/11/5-1-VisualStudioo%E4%B8%AD%E6%8A%BD%E8%B1%A1%E7%BA%B9%E7%90%86%E7%B1%BB/">5-1-VisualStudioo中抽象纹理类</a></h2>
+            
+            <div class="blog-post-summary"><p>在项目中添加stb_image.h 在源文件中添加代码，运行编译： 创建纹理类的头文件和cpp源文件：</p></div>
+            <a class="blog-read-more" href="/2023/12/11/5-1-VisualStudioo%E4%B8%AD%E6%8A%BD%E8%B1%A1%E7%BA%B9%E7%90%86%E7%B1%BB/" rel="contents" aria-label="阅读全文 · 5-1-VisualStudioo中抽象纹理类">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-12-09T05:45:12.000Z">2023-12-09</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/12/09/06-OpenGL%E4%B8%AD%E7%9A%84%E7%BA%B9%E7%90%86/">06-OpenGL中的纹理</a></h2>
+            
+            <div class="blog-post-summary"><p>为了把纹理映射(Map)到三角形上，需要指定三角形的每个顶点各自对应纹理的哪个部分。这样每个顶点就会关联着一个纹理坐标(Texture Coordinate)，用来标明该从纹理图像的哪个部分采样。之后在图形的其它片段上进行片段插值(Fragment Interpolation)。 纹理坐标在x和y轴上，范围为0到1之间（使用的是2D纹理图像）。用纹理坐标获取…</p></div>
+            <a class="blog-read-more" href="/2023/12/09/06-OpenGL%E4%B8%AD%E7%9A%84%E7%BA%B9%E7%90%86/" rel="contents" aria-label="阅读全文 · 06-OpenGL中的纹理">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-12-01T10:24:52.000Z">2023-12-01</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/12/01/4-1-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E6%B8%B2%E6%9F%93%E5%99%A8/">4-1-VisualStudio中抽象渲染器</a></h2>
+            
+            <div class="blog-post-summary"><p>修改VertexArray的头文件和cpp源文件： 修改Render类的头文件和cpp源文件： 修改主程序cpp源文件：</p></div>
+            <a class="blog-read-more" href="/2023/12/01/4-1-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E6%B8%B2%E6%9F%93%E5%99%A8/" rel="contents" aria-label="阅读全文 · 4-1-VisualStudio中抽象渲染器">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-12-01T09:01:15.000Z">2023-12-01</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/12/01/3-1-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E7%9D%80%E8%89%B2%E5%99%A8/">3-1-VisualStudio中抽象着色器</a></h2>
+            
+            <div class="blog-post-summary"><p>将之前的项目的着色器抽象为一个简单的类（并不具有通用性，比如仅可设置现在的4f统一变量） 在项目中创建着色器头文件及cpp源文件 编写头文件：</p></div>
+            <a class="blog-read-more" href="/2023/12/01/3-1-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E7%9D%80%E8%89%B2%E5%99%A8/" rel="contents" aria-label="阅读全文 · 3-1-VisualStudio中抽象着色器">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+          <article class="blog-post">
+            <div class="blog-post-meta">
+              <time datetime="2023-11-30T12:27:11.000Z">2023-11-30</time>
+              
+                <div class="blog-post-tags" aria-label="文章标签">
+                  
+                    <a href="/tags/%E5%9B%BE%E5%BD%A2%E5%AD%A6/">图形学</a>
+                  
+                    <a href="/tags/Shader/">Shader</a>
+                  
+                </div>
+              
+            </div>
+            
+              <h2 class="blog-post-title"><a href="/2023/11/30/2-2-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E9%A1%B6%E7%82%B9%E6%95%B0%E7%BB%84%E5%92%8C%E7%BC%93%E5%86%B2%E5%8C%BA%E5%B8%83%E5%B1%80/">2-2-VisualStudio中抽象顶点数组和缓冲区布局</a></h2>
+            
+            <div class="blog-post-summary"><p>在项目中创建顶点数组和缓冲布局头文件及cpp源文件 编写VertexArray.h文件： 编写VertexBufferLayout.h文件：</p></div>
+            <a class="blog-read-more" href="/2023/11/30/2-2-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E9%A1%B6%E7%82%B9%E6%95%B0%E7%BB%84%E5%92%8C%E7%BC%93%E5%86%B2%E5%8C%BA%E5%B8%83%E5%B1%80/" rel="contents" aria-label="阅读全文 · 2-2-VisualStudio中抽象顶点数组和缓冲区布局">阅读全文 <span aria-hidden="true">↗</span></a>
+          </article>
+        
+      </div>
       
-          <p>将之前的项目的着色器抽象为一个简单的类（并不具有通用性，比如仅可设置现在的4f统一变量） 在项目中创建着色器头文件及cpp源文件 编写头文件：</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/12/01/3-1-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E7%9D%80%E8%89%B2%E5%99%A8/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
+        <nav class="blog-pagination" aria-label="文章分页">
+          <a class="extend prev" rel="prev" href="/page/4/">上一页</a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/3/">3</a><a class="page-number" href="/page/4/">4</a><span class="page-number current">5</span><a class="page-number" href="/page/6/">6</a><a class="page-number" href="/page/7/">7</a><a class="extend next" rel="next" href="/page/6/">下一页</a>
+        </nav>
       
+    </section>
+    <aside class="blog-aside" aria-label="互动示例与主题">
+      <div class="blog-section-heading"><h2>互动示例</h2></div>
+      <a class="blog-aside-project" href="/demos/shadertoy-gallery/#008">
+        <img src="/blog-assets/shadertoy.webp" width="840" height="473" loading="lazy" alt="Shadertoy 示例 08 蓝铃花林">
+        <span class="blog-aside-caption"><span><strong>Shadertoy 示例集</strong><small>8 个可在浏览器运行的着色器</small></span><span class="blog-visual-icon" aria-hidden="true">↗</span></span>
+      </a>
+      <section class="blog-topics" aria-labelledby="blog-topics-title">
+        <h2 id="blog-topics-title">按主题浏览</h2>
+        <ul class="blog-topic-links">
+          <li><a href="/tags/OpenGL/">OpenGL</a></li>
+          <li><a href="/tags/PBR/">PBR</a></li>
+          <li><a href="/tags/Shader/">Shader</a></li>
+          <li><a href="/tags/GLSL/">GLSL</a></li>
+          <li><a href="/tags/DCC/">DCC</a></li>
+          <li><a href="/tags/Katana/">Katana</a></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  </main>
+  <footer class="blog-footer">
+    <div class="blog-wrap blog-footer-inner">
+      <div>
+        <a class="blog-footer-brand" href="/">OS's Blog</a>
+        <p>© 2023–2026 OSkirito</p>
+      </div>
+      <div class="blog-footer-links">
+        <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>
+        <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>
+        <a target="_blank" rel="noopener" href="https://theme-next.org/">NexT</a>
+      </div>
     </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-      
-  
-  
-  <article itemscope itemtype="http://schema.org/Article" class="post-block" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2023/11/30/2-2-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E9%A1%B6%E7%82%B9%E6%95%B0%E7%BB%84%E5%92%8C%E7%BC%93%E5%86%B2%E5%8C%BA%E5%B8%83%E5%B1%80/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="/images/head_image.png">
-      <meta itemprop="name" content="OSkirito">
-      <meta itemprop="description" content="CG技术的记录与分享">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="OS's Blog">
-    </span>
-      <header class="post-header">
-        <h2 class="post-title" itemprop="name headline">
-          
-            <a href="/2023/11/30/2-2-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E9%A1%B6%E7%82%B9%E6%95%B0%E7%BB%84%E5%92%8C%E7%BC%93%E5%86%B2%E5%8C%BA%E5%B8%83%E5%B1%80/" class="post-title-link" itemprop="url">2-2-VisualStudio中抽象顶点数组和缓冲区布局</a>
-        </h2>
-
-        <div class="post-meta">
-            <span class="post-meta-item">
-              <span class="post-meta-item-icon">
-                <i class="far fa-calendar"></i>
-              </span>
-              <span class="post-meta-item-text">发表于</span>
-
-              <time title="创建时间：2023-11-30 20:27:11" itemprop="dateCreated datePublished" datetime="2023-11-30T20:27:11+08:00">2023-11-30</time>
-            </span>
-              <span class="post-meta-item">
-                <span class="post-meta-item-icon">
-                  <i class="far fa-calendar-check"></i>
-                </span>
-                <span class="post-meta-item-text">更新于</span>
-                <time title="修改时间：2023-12-01 16:59:40" itemprop="dateModified" datetime="2023-12-01T16:59:40+08:00">2023-12-01</time>
-              </span>
-
-          
-
-        </div>
-      </header>
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-          <p>在项目中创建顶点数组和缓冲布局头文件及cpp源文件 编写VertexArray.h文件： 编写VertexBufferLayout.h文件：</p>
-        <!--noindex-->
-          <div class="post-button">
-            <a class="btn" href="/2023/11/30/2-2-VisualStudio%E4%B8%AD%E6%8A%BD%E8%B1%A1%E9%A1%B6%E7%82%B9%E6%95%B0%E7%BB%84%E5%92%8C%E7%BC%93%E5%86%B2%E5%8C%BA%E5%B8%83%E5%B1%80/" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-        <!--/noindex-->
-      
-    </div>
-
-    
-    
-    
-      <footer class="post-footer">
-        <div class="post-eof"></div>
-      </footer>
-  </article>
-  
-  
-  
-
-
-  
-  <nav class="pagination">
-    <a class="extend prev" rel="prev" href="/page/4/"><i class="fa fa-angle-left" aria-label="上一页"></i></a><a class="page-number" href="/">1</a><span class="space">&hellip;</span><a class="page-number" href="/page/4/">4</a><span class="page-number current">5</span><a class="page-number" href="/page/6/">6</a><a class="page-number" href="/page/7/">7</a><a class="extend next" rel="next" href="/page/6/"><i class="fa fa-angle-right" aria-label="下一页"></i></a>
-  </nav>
-
-
-
-          </div>
-          
-
-<script>
-  window.addEventListener('tabs:register', () => {
-    let { activeClass } = CONFIG.comments;
-    if (CONFIG.comments.storage) {
-      activeClass = localStorage.getItem('comments_active') || activeClass;
-    }
-    if (activeClass) {
-      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
-      if (activeTab) {
-        activeTab.click();
-      }
-    }
-  });
-  if (CONFIG.comments.storage) {
-    window.addEventListener('tabs:click', event => {
-      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
-      let commentClass = event.target.classList[1];
-      localStorage.setItem('comments_active', commentClass);
-    });
-  }
-</script>
-
-        </div>
-          
-  
-  <div class="toggle sidebar-toggle">
-    <span class="toggle-line toggle-line-first"></span>
-    <span class="toggle-line toggle-line-middle"></span>
-    <span class="toggle-line toggle-line-last"></span>
-  </div>
-
-  <aside class="sidebar">
-    <div class="sidebar-inner">
-
-      <ul class="sidebar-nav motion-element">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
-      </ul>
-
-      <!--noindex-->
-      <div class="post-toc-wrap sidebar-panel">
-      </div>
-      <!--/noindex-->
-
-      <div class="site-overview-wrap sidebar-panel">
-        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="OSkirito"
-      src="/images/head_image.png">
-  <p class="site-author-name" itemprop="name">OSkirito</p>
-  <div class="site-description" itemprop="description">CG技术的记录与分享</div>
-</div>
-<div class="site-state-wrap motion-element">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-          <a href="/archives/">
-        
-          <span class="site-state-item-count">67</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-tags">
-            <a href="/tags/">
-          
-        <span class="site-state-item-count">33</span>
-        <span class="site-state-item-name">标签</span></a>
-      </div>
-  </nav>
-</div>
-  <div class="links-of-author motion-element">
-      <span class="links-of-author-item">
-        <a href="https://github.com/oskirito" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;oskirito" rel="noopener" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
-      </span>
-  </div>
-  <div class="cc-license motion-element" itemprop="license">
-    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" class="cc-opacity" rel="noopener" target="_blank"><img src="/images/cc-by-nc-sa.svg" alt="Creative Commons"></a>
-  </div>
-
-
-
-      </div>
-
-    </div>
-  </aside>
-  <div id="sidebar-dimmer"></div>
-
-
-      </div>
-    </main>
-
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 2023 – 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">OSkirito</span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
-  </div>
-
-        
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
-  </div>
-
-  
-  <script src="/lib/anime.min.js"></script>
-  <script src="/lib/velocity/velocity.min.js"></script>
-  <script src="/lib/velocity/velocity.ui.min.js"></script>
-
-<script src="/js/utils.js"></script>
-
-<script src="/js/motion.js"></script>
-
-
-<script src="/js/schemes/pisces.js"></script>
-
-
-<script src="/js/next-boot.js"></script>
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  
-
+  </footer>
 </body>
 </html>

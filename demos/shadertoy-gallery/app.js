@@ -222,7 +222,7 @@ const release = event => { if (pointer?.id !== event.pointerId) return; pointer 
 canvas.addEventListener('pointerup',release); canvas.addEventListener('pointercancel',release);
 canvas.addEventListener('contextmenu',event => event.preventDefault());
 window.addEventListener('keydown',event => {
-  if (editable(event.target) || $('dialog[open]') || event.isComposing) return;
+  if (editable(event.target) || event.target.closest?.('.blog-header') || $('dialog[open]') || event.isComposing) return;
   if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
   if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
   if (event.code === 'Space') { event.preventDefault(); setPlaying(!playing); }

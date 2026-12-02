@@ -8,7 +8,8 @@ NexT.boot.registerEvents = function() {
   NexT.utils.registerCanIUseTag();
 
   // Mobile top menu bar.
-  document.querySelector('.site-nav-toggle .toggle').addEventListener('click', () => {
+  var legacyMenuToggle = document.querySelector('.site-nav-toggle .toggle');
+  legacyMenuToggle?.addEventListener('click', event => {
     event.currentTarget.classList.toggle('toggle-close');
     var siteNav = document.querySelector('.site-nav');
     var animateAction = siteNav.classList.contains('site-nav-on') ? 'slideUp' : 'slideDown';
@@ -96,7 +97,7 @@ NexT.boot.refresh = function() {
 
 NexT.boot.motion = function() {
   // Define Motion Sequence & Bootstrap Motion.
-  if (CONFIG.motion.enable) {
+  if (CONFIG.motion.enable && !document.body.classList.contains('blog-content-pages')) {
     NexT.motion.integrator
       .add(NexT.motion.middleWares.logo)
       .add(NexT.motion.middleWares.menu)

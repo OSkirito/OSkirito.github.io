@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="/js/blog-theme.js"></script>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
 <meta name="theme-color" content="#222">
@@ -49,6 +50,9 @@
   };
 </script>
 
+  <link rel="stylesheet" href="/css/blog-theme.css">
+  <link rel="stylesheet" href="/css/blog-pages.css">
+  <link rel="stylesheet" href="/css/blog-content.css">
   <title>Katana的常用命令 | OS's Blog</title>
   
 
@@ -82,73 +86,29 @@
 
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">OS's Blog</h1>
-      <span class="logo-line-after"><i></i></span>
+<body class="blog-pages blog-content-pages" itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <a class="blog-skip" href="#main-content">跳到内容</a>
+<header class="blog-header">
+  <div class="blog-wrap blog-header-inner">
+    <a class="blog-brand" href="/">
+      <span class="blog-brand-mark" aria-hidden="true">OS</span>
+      <span>OS's Blog</span>
     </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-    </div>
-  </div>
+    <nav class="blog-nav" aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/archives/">归档</a>
+      <a href="/tags/">标签</a>
+      <a href="/about/">关于</a>
+    </nav>
+    <div class="blog-theme-switcher" role="group" aria-label="页面外观">
+  <button type="button" data-blog-theme-set="light" aria-pressed="false">白天</button>
+  <button type="button" data-blog-theme-set="dark" aria-pressed="false">黑夜</button>
+  <button type="button" data-blog-theme-set="eye" aria-pressed="true">护眼</button>
 </div>
 
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/home/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">33</span></a>
-
-  </li>
-        <li class="menu-item menu-item-categories">
-
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">67</span></a>
-
-  </li>
-  </ul>
-</nav>
-
-
-
-
-</div>
-    </header>
+  </div>
+</header>
 
     
   <div class="back-to-top">
@@ -157,8 +117,8 @@
   </div>
 
 
-    <main class="main">
-      <div class="main-inner">
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="main-inner blog-wrap">
         <div class="content-wrap">
           
 
@@ -200,6 +160,10 @@
 
         </div>
       </header>
+        <details class="blog-mobile-toc">
+          <summary>文章目录</summary>
+          <ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#python"><span class="nav-number">1.</span> <span class="nav-text">python</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E9%9C%80%E8%A6%81%E5%AF%BC%E5%85%A5%E7%9A%84%E5%8C%85"><span class="nav-number">1.1.</span> <span class="nav-text">1.需要导入的包</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C%E7%9B%B8%E5%85%B3%E5%91%BD%E4%BB%A4"><span class="nav-number">1.2.</span> <span class="nav-text">2.文件操作相关命令</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E8%8A%82%E7%82%B9%E7%9B%B8%E5%85%B3%E6%93%8D%E4%BD%9C"><span class="nav-number">1.3.</span> <span class="nav-text">3.节点相关操作</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E8%8E%B7%E5%8F%96%E8%8A%82%E7%82%B9%E4%BF%A1%E6%81%AF"><span class="nav-number">1.3.1.</span> <span class="nav-text">1.获取节点信息</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%8E%B7%E5%8F%96%E8%8A%82%E7%82%B9%E7%9A%84%E5%B1%9E%E6%80%A7"><span class="nav-number">1.3.2.</span> <span class="nav-text">2.获取节点的属性</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E8%8A%82%E7%82%B9%E8%BF%9E%E6%8E%A5%E4%B8%8E%E4%BD%8D%E7%BD%AE%E6%8E%92%E7%89%88"><span class="nav-number">1.3.3.</span> <span class="nav-text">3.节点连接与位置排版</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#lua%EF%BC%88%E5%9C%A8katana%E7%9A%84OpScript%E8%8A%82%E7%82%B9%E4%B8%AD%E4%BD%BF%E7%94%A8%EF%BC%89"><span class="nav-number">2.</span> <span class="nav-text">lua（在katana的OpScript节点中使用）</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%BC%80%E5%90%AF%E6%9D%90%E8%B4%A8%E4%B8%ADimage%E8%8A%82%E7%82%B9%E7%9A%84ignore-missing-textures%E5%B1%9E%E6%80%A7"><span class="nav-number">2.1.</span> <span class="nav-text">1.开启材质中image节点的ignore_missing_textures属性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%B0%86USD%E6%9D%90%E8%B4%A8%E8%BD%AC%E6%8D%A2%E4%B8%BAArnold%E6%9D%90%E8%B4%A8"><span class="nav-number">2.2.</span> <span class="nav-text">2.将USD材质转换为Arnold材质</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%BC%BA%E8%A1%8C%E8%BD%AC%E6%8D%A2Arnold-standard-surface%E6%9D%90%E8%B4%A8%E4%B8%BAambient-occlusion%EF%BC%8C%E4%BB%A5%E8%8E%B7%E5%8F%96%E5%B8%A6%E6%9C%89%E9%A2%9C%E8%89%B2%E7%9A%84AO%E6%9D%90%E8%B4%A8"><span class="nav-number">2.3.</span> <span class="nav-text">3.强行转换Arnold standard_surface材质为ambient_occlusion，以获取带有颜色的AO材质</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E8%B5%8B%E4%BA%88%E7%9A%84%E6%9D%90%E8%B4%A8%E6%98%AF%E5%90%A6%E6%9C%89%E6%95%88%E5%B9%B6%E6%B7%BB%E5%8A%A0%E6%A0%87%E8%AF%86%E4%BB%A5%E6%B8%85%E9%99%A4%E7%AD%89%E6%93%8D%E4%BD%9C"><span class="nav-number">2.4.</span> <span class="nav-text">4.赋予的材质是否有效并添加标识以清除等操作</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E6%A3%80%E6%9F%A5%E6%97%A0%E6%95%88%E7%9A%84%E6%A8%A1%E5%9E%8B%E5%B1%82%E7%BA%A7%E5%B9%B6%E6%B7%BB%E5%8A%A0%E6%A0%87%E8%AF%86%E4%BB%A5%E6%B8%85%E9%99%A4%E7%AD%89%E6%93%8D%E4%BD%9C"><span class="nav-number">2.5.</span> <span class="nav-text">5.检查无效的模型层级并添加标识以清除等操作</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-%E4%B8%BA%E5%B1%82%E7%BA%A7%E6%B7%BB%E5%8A%A0cryptomatte%E7%9B%B8%E5%85%B3%E5%B1%9E%E6%80%A7"><span class="nav-number">2.6.</span> <span class="nav-text">6.为层级添加cryptomatte相关属性</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#7-%E9%87%8D%E6%96%B0%E8%BF%9E%E6%8E%A5%E6%9D%90%E8%B4%A8%E4%B8%AD%E6%96%AD%E5%BC%80%E7%9A%84%E8%B4%B4%E5%9B%BE%E8%8A%82%E7%82%B9"><span class="nav-number">2.7.</span> <span class="nav-text">7.重新连接材质中断开的贴图节点</span></a></li></ol></li></ol>
+        </details>
 
     
     
@@ -535,35 +499,21 @@
       </div>
     </main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 2023 – 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">OSkirito</span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+    <footer class="blog-footer">
+  <div class="blog-wrap blog-footer-inner">
+    <div>
+      <a class="blog-footer-brand" href="/">OS's Blog</a>
+      <p>© 2023–2026 OSkirito</p>
+    </div>
+    <div class="blog-footer-links">
+      <a target="_blank" rel="noopener" href="https://github.com/OSkirito">GitHub</a>
+      <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>
+      <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>
+      <a target="_blank" rel="noopener" href="https://theme-next.org/">NexT</a>
+    </div>
   </div>
+</footer>
 
-        
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
   </div>
 
   

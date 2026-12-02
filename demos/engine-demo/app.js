@@ -415,7 +415,7 @@ $('#viewport-wrap').addEventListener('drop',event => {
 
 document.addEventListener('keydown',event => {
   if ($('#help-dialog').open || busy || event.isComposing) return;
-  if (event.target.closest('input,textarea,select,[contenteditable=true]')) return;
+  if (event.target.closest('input,textarea,select,[contenteditable=true],.blog-header')) return;
   if (engine.transform?.dragging) return;
   const key = event.key.toLowerCase();
   if (event.ctrlKey || event.metaKey) {

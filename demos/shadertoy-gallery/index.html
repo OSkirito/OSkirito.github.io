@@ -3,13 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f6f0">
+  <script src="/js/blog-theme.js"></script>
   <meta name="description" content="八个 Shadertoy 示例的 WebGL 2 分页展示。">
   <title>Shader Studies · 001—008</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23111c27'/%3E%3Cpath fill='none' stroke='%23efbb80' stroke-width='3' d='m14 11-8 9 8 9m12-18 8 9-8 9M23 7l-6 26'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="/css/blog-theme.css">
+  <link rel="stylesheet" href="/css/blog-pages.css">
+  <link rel="stylesheet" href="/css/blog-demos.css">
 </head>
-<body>
+<body class="blog-demo-page blog-demo-shadertoy">
+  <header class="blog-header">
+    <div class="blog-wrap blog-header-inner">
+      <a class="blog-brand" href="/"><span class="blog-brand-mark" aria-hidden="true">OS</span><span>OS's Blog</span></a>
+      <nav class="blog-nav" aria-label="站点导航">
+        <a href="/">首页</a>
+        <a href="/archives/">归档</a>
+        <a href="/tags/">标签</a>
+        <a href="/about/">关于</a>
+      </nav>
+      <div class="blog-theme-switcher" role="group" aria-label="页面外观">
+        <button type="button" data-blog-theme-set="light" aria-pressed="false">白天</button>
+        <button type="button" data-blog-theme-set="dark" aria-pressed="false">黑夜</button>
+        <button type="button" data-blog-theme-set="eye" aria-pressed="true">护眼</button>
+      </div>
+    </div>
+  </header>
   <main class="gallery">
     <header class="site-header"><a class="brand" href="#001" aria-label="返回第一个示例"><span class="brand-icon">&lt;/&gt;</span><div><h1>Shader Studies</h1><span>SHADERTOY · 001 — 008</span></div></a><div class="header-tags"><span class="badge">WEBGL 2</span><span class="source-badge">原工程保持不变</span></div></header>
     <section class="intro"><div><div class="eyebrow" id="demo-subtitle">Reflection study</div><h2><span id="demo-number">001</span><span id="demo-title">反射盒体与双色照明</span></h2></div><span id="page-count" class="page-count">01 / 08</span></section>

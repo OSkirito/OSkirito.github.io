@@ -1,0 +1,122 @@
+/* The graphics canvases keep their own scene colors. Only the viewer controls use the blog palette. */
+:root { font-size: 16px; }
+
+.blog-demo-page {
+  --bg: var(--blog-paper, #0c1117);
+  --panel: var(--blog-card, #111922);
+  --raised: var(--blog-soft, #19242f);
+  --line: var(--blog-line, #263541);
+  --text: var(--blog-ink, #e1eaf2);
+  --muted: var(--blog-muted, #8d9eaf);
+  --accent: var(--blog-moss, #63ddcb);
+  --accent-dim: var(--blog-hover, #173c3c);
+  --teal: var(--accent);
+  --warning: #8b550b;
+  --danger: #a32837;
+  --axis-y: #176b49;
+  --axis-z: #265e9f;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.55 var(--blog-ui, system-ui, sans-serif);
+}
+
+html:not([data-blog-theme='dark']) .blog-demo-page { color-scheme: light; }
+html[data-blog-theme='dark'] .blog-demo-page {
+  color-scheme: dark;
+  --warning: #ecc07e;
+  --danger: #f4a5a6;
+  --axis-y: #9fddb5;
+  --axis-z: #a9c8f4;
+}
+
+.blog-demo-page .blog-header { flex-shrink: 0; font: 1rem/1.65 var(--blog-ui, system-ui, sans-serif); }
+.blog-demo-page .blog-header a { text-decoration: none; }
+.blog-demo-page .blog-brand { color: var(--text); }
+.blog-embedded .blog-demo-page .blog-header-inner {
+  display: flex;
+  min-height: 42px;
+  width: calc(100% - 24px);
+  justify-content: flex-end;
+}
+.blog-embedded .blog-demo-page :is(.blog-brand, .blog-nav) { display: none; }
+
+.blog-demo-page :is(.app-shell, .gallery, dialog) button:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+.blog-demo-page :is(.app-shell, .gallery, dialog) :focus-visible {
+  outline: 2px solid var(--blog-focus, var(--accent));
+  outline-offset: 2px;
+}
+.blog-demo-page :is(button.accent, .app-shell button.active, .app-shell button[aria-pressed='true'], .gallery button[aria-current='page'], .tree-row.selected) {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.blog-demo-page :is(button.accent:hover, .app-shell button.active:hover, .app-shell button[aria-pressed='true']:hover, .gallery button[aria-current='page']:hover) {
+  background: var(--raised);
+}
+.blog-demo-page :is(.version-badge, .badge, .source-badge) {
+  background: var(--raised);
+  border-color: var(--line);
+  color: var(--accent);
+}
+.blog-demo-page :is(.app-header, .timeline-panel, .status-bar, .viewer, .boot, .loading, dialog) {
+  background: var(--panel);
+  border-color: var(--line);
+}
+.blog-demo-page :is(.viewport-panel, .scene-tree, .sky-name, .material-tile) {
+  background: var(--raised);
+  border-color: var(--line);
+}
+.blog-demo-page :is(.key, .viewport-footer, .viewport-footer i, .tree-heading, .tree-icon, .tree-count, .field, .check, .empty-state, .material-tile small, .texture-row > span, .property-section, .time-controls > label, .timeline-caption, .status-bar, .local-badge, .help-grid p, dialog > p) { color: var(--muted); }
+.blog-demo-page :is(.field .value, .history-tools span, h3, .sky-name) { color: var(--text); }
+.blog-demo-page :is(.shader-editor, #source-code) {
+  color: var(--blog-code-ink, var(--text));
+  background: var(--blog-code-bg, var(--raised));
+  border-color: var(--line);
+}
+.blog-demo-page .spinner { border-color: var(--line); border-top-color: var(--accent); }
+
+/* Render Inspector */
+.blog-demo-engine .brand-cut { fill: var(--panel); }
+.blog-demo-engine .inspector { scrollbar-color: var(--line) transparent; }
+.blog-demo-engine .vector-row label:nth-child(1) > span { color: var(--danger); }
+.blog-demo-engine .vector-row label:nth-child(2) > span { color: var(--axis-y); }
+.blog-demo-engine .vector-row label:nth-child(3) > span { color: var(--axis-z); }
+.blog-demo-engine .shader-log {
+  color: var(--danger);
+  background: var(--raised);
+  border-color: var(--line);
+}
+.blog-demo-engine .key-ruler {
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 12.5%);
+  border-color: var(--line);
+}
+.blog-demo-engine .key-marker.current { border-color: var(--panel); }
+.blog-demo-page .key-marker:hover { background: var(--warning); border-color: var(--warning); }
+.blog-demo-engine .busy .viewport-wrap::after {
+  background: var(--panel);
+  border-color: var(--line);
+}
+
+@media (min-width: 761px) {
+  .blog-demo-engine { height: 100dvh; }
+  .blog-demo-engine .app-shell {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 610px;
+  }
+}
+
+/* Shader Studies */
+.blog-demo-shadertoy .gallery { width: 100%; }
+.blog-demo-shadertoy :is(#demo-number, .page-count, .viewer-toolbar, .viewer-footer, #stats, .scrubber, .panel-title > span, .control-panel > p, .technical-heading, .source-note, .control, .empty-controls, .control-caption, .status, .status i, .loading p) { color: var(--muted); }
+.blog-demo-shadertoy :is(.playback-toolbar #time-label, #source-directory, .control output) { color: var(--text); }
+.blog-demo-shadertoy .technical-text { color: var(--text) !important; }
+.blog-demo-shadertoy .status .error { color: var(--danger); }
+.blog-demo-shadertoy .credit { background: var(--raised); border-color: var(--line); color: var(--text); }
+.blog-demo-shadertoy .credit a { color: var(--accent); }

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="/js/blog-theme.js"></script>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
 <meta name="theme-color" content="#222">
@@ -79,6 +80,9 @@
   };
 </script>
 
+  <link rel="stylesheet" href="/css/blog-theme.css">
+  <link rel="stylesheet" href="/css/blog-pages.css">
+  <link rel="stylesheet" href="/css/blog-content.css">
   <title>39-PBR理论 | OS's Blog</title>
   
 
@@ -112,73 +116,29 @@
 
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">OS's Blog</h1>
-      <span class="logo-line-after"><i></i></span>
+<body class="blog-pages blog-content-pages" itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <a class="blog-skip" href="#main-content">跳到内容</a>
+<header class="blog-header">
+  <div class="blog-wrap blog-header-inner">
+    <a class="blog-brand" href="/">
+      <span class="blog-brand-mark" aria-hidden="true">OS</span>
+      <span>OS's Blog</span>
     </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-    </div>
-  </div>
+    <nav class="blog-nav" aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/archives/">归档</a>
+      <a href="/tags/">标签</a>
+      <a href="/about/">关于</a>
+    </nav>
+    <div class="blog-theme-switcher" role="group" aria-label="页面外观">
+  <button type="button" data-blog-theme-set="light" aria-pressed="false">白天</button>
+  <button type="button" data-blog-theme-set="dark" aria-pressed="false">黑夜</button>
+  <button type="button" data-blog-theme-set="eye" aria-pressed="true">护眼</button>
 </div>
 
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/home/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">33</span></a>
-
-  </li>
-        <li class="menu-item menu-item-categories">
-
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">67</span></a>
-
-  </li>
-  </ul>
-</nav>
-
-
-
-
-</div>
-    </header>
+  </div>
+</header>
 
     
   <div class="back-to-top">
@@ -187,8 +147,8 @@
   </div>
 
 
-    <main class="main">
-      <div class="main-inner">
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="main-inner blog-wrap">
         <div class="content-wrap">
           
 
@@ -230,6 +190,10 @@
 
         </div>
       </header>
+        <details class="blog-mobile-toc">
+          <summary>文章目录</summary>
+          <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BE%AE%E5%B9%B3%E9%9D%A2%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.</span> <span class="nav-text">微平面模型</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%BD%E9%87%8F%E5%AE%88%E6%81%92"><span class="nav-number">2.</span> <span class="nav-text">能量守恒</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%8D%E5%B0%84%E7%8E%87%E6%96%B9%E7%A8%8B"><span class="nav-number">3.</span> <span class="nav-text">反射率方程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#BRDF"><span class="nav-number">4.</span> <span class="nav-text">BRDF</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%95%E7%BA%BF%E5%88%86%E5%B8%83%E5%87%BD%E6%95%B0"><span class="nav-number">4.1.</span> <span class="nav-text">法线分布函数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%87%A0%E4%BD%95%E5%87%BD%E6%95%B0"><span class="nav-number">4.2.</span> <span class="nav-text">几何函数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%8F%B2%E6%B6%85%E5%B0%94%E6%96%B9%E7%A8%8B"><span class="nav-number">4.3.</span> <span class="nav-text">菲涅尔方程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Cook-Torrance%E5%8F%8D%E5%B0%84%E7%8E%87%E6%96%B9%E7%A8%8B"><span class="nav-number">4.4.</span> <span class="nav-text">Cook-Torrance反射率方程</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BC%96%E5%86%99PBR%E6%9D%90%E8%B4%A8"><span class="nav-number">5.</span> <span class="nav-text">编写PBR材质</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="nav-number">6.</span> <span class="nav-text">延伸阅读</span></a></li></ol>
+        </details>
 
     
     
@@ -612,35 +576,21 @@
       </div>
     </main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 2023 – 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">OSkirito</span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+    <footer class="blog-footer">
+  <div class="blog-wrap blog-footer-inner">
+    <div>
+      <a class="blog-footer-brand" href="/">OS's Blog</a>
+      <p>© 2023–2026 OSkirito</p>
+    </div>
+    <div class="blog-footer-links">
+      <a target="_blank" rel="noopener" href="https://github.com/OSkirito">GitHub</a>
+      <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>
+      <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>
+      <a target="_blank" rel="noopener" href="https://theme-next.org/">NexT</a>
+    </div>
   </div>
+</footer>
 
-        
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
   </div>
 
   

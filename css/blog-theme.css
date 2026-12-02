@@ -1,0 +1,137 @@
+:root {
+  color-scheme: light;
+  --blog-ui: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --blog-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --blog-paper: #f5f6f0;
+  --blog-card: #ffffff;
+  --blog-ink: #19201b;
+  --blog-muted: #526057;
+  --blog-line: #dce1d7;
+  --blog-moss: #345635;
+  --blog-focus: #517853;
+  --blog-header-bg: #fafbf7;
+  --blog-hover: #e7ecdf;
+  --blog-footer-bg: #ecf0e8;
+  --blog-soft: #e8f0df;
+  --blog-code-bg: #edf1e9;
+  --blog-code-ink: #283d31;
+  --blog-night: #18241e;
+  --blog-lime: #d8efa9;
+  --blog-on-night: #f3f7f0;
+  --blog-inverse-muted: #bacabc;
+  --blog-panel: #192620;
+  --blog-panel-border: #2c4334;
+  --blog-panel-hover: #31463a;
+  --blog-shadow: #283a251a;
+
+  background: var(--blog-paper);
+  color: var(--blog-ink);
+  accent-color: var(--blog-focus);
+}
+
+:root[data-blog-theme="light"] {
+  --blog-paper: #ffffff;
+  --blog-card: #ffffff;
+  --blog-ink: #202125;
+  --blog-muted: #555962;
+  --blog-line: #dfe1e5;
+  --blog-moss: #315477;
+  --blog-focus: #456e98;
+  --blog-header-bg: #ffffff;
+  --blog-hover: #edf0f3;
+  --blog-footer-bg: #f5f6f8;
+  --blog-soft: #f0f3f7;
+  --blog-code-bg: #f2f3f5;
+  --blog-code-ink: #2c3643;
+  --blog-night: #252a31;
+  --blog-lime: #e6edf7;
+  --blog-on-night: #f9fafb;
+  --blog-inverse-muted: #ccd1dc;
+  --blog-panel: #252a31;
+  --blog-panel-border: #3c434f;
+  --blog-panel-hover: #3b4654;
+  --blog-shadow: #27344919;
+}
+
+:root[data-blog-theme="dark"] {
+  color-scheme: dark;
+  --blog-paper: #101512;
+  --blog-card: #19221c;
+  --blog-ink: #eef2ed;
+  --blog-muted: #b8c4b9;
+  --blog-line: #37483c;
+  --blog-moss: #c4e2b2;
+  --blog-focus: #a6cf98;
+  --blog-header-bg: #131b17;
+  --blog-hover: #29382e;
+  --blog-footer-bg: #121a15;
+  --blog-soft: #202e25;
+  --blog-code-bg: #111a15;
+  --blog-code-ink: #e0ede3;
+  --blog-night: #2b3d31;
+  --blog-lime: #d8efa9;
+  --blog-on-night: #f3f7f0;
+  --blog-inverse-muted: #c0d1c1;
+  --blog-panel: #18251d;
+  --blog-panel-border: #415848;
+  --blog-panel-hover: #3c5342;
+  --blog-shadow: #0006;
+}
+
+.blog-theme-switcher {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  justify-self: end;
+  padding: 3px;
+  border: 1px solid var(--blog-line);
+  border-radius: 9px;
+  background: var(--blog-paper);
+  color: var(--blog-ink);
+  white-space: nowrap;
+}
+
+.blog-theme-switcher > button {
+  display: block;
+  appearance: none;
+  min-height: 31px;
+  min-width: 39px;
+  margin: 0;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--blog-muted);
+  cursor: pointer;
+  font: 650 0.8125rem/1.15 var(--blog-ui);
+  white-space: nowrap;
+}
+
+.blog-theme-switcher > button:hover {
+  background: var(--blog-hover);
+  color: var(--blog-ink);
+}
+
+.blog-theme-switcher > button[aria-pressed="true"] {
+  border-color: var(--blog-line);
+  background: var(--blog-night);
+  color: var(--blog-on-night);
+}
+
+.blog-theme-switcher > button:focus-visible {
+  outline: 2px solid var(--blog-focus);
+  outline-offset: 1px;
+}
+
+@media (pointer: coarse) {
+  .blog-theme-switcher > button {
+    min-width: 40px;
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 360px) {
+  .blog-theme-switcher > button { padding-inline: 5px; }
+}

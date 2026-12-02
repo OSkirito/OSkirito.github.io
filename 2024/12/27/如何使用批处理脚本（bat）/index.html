@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="/js/blog-theme.js"></script>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
 <meta name="theme-color" content="#222">
@@ -33,8 +34,8 @@
 <meta property="article:author" content="OSkirito">
 <meta property="article:tag" content="TD&#x2F;TA">
 <meta property="article:tag" content="计算机基本技能">
-<meta property="article:tag" content="bat">
 <meta property="article:tag" content="命令行">
+<meta property="article:tag" content="bat">
 <meta property="article:tag" content="Windows">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="http://example.com/2024/12/27/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8%E6%89%B9%E5%A4%84%E7%90%86%E8%84%9A%E6%9C%AC%EF%BC%88bat%EF%BC%89/image-20241227125834799.png">
@@ -52,6 +53,9 @@
   };
 </script>
 
+  <link rel="stylesheet" href="/css/blog-theme.css">
+  <link rel="stylesheet" href="/css/blog-pages.css">
+  <link rel="stylesheet" href="/css/blog-content.css">
   <title>如何使用批处理脚本（bat） | OS's Blog</title>
   
 
@@ -85,73 +89,29 @@
 
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">OS's Blog</h1>
-      <span class="logo-line-after"><i></i></span>
+<body class="blog-pages blog-content-pages" itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <a class="blog-skip" href="#main-content">跳到内容</a>
+<header class="blog-header">
+  <div class="blog-wrap blog-header-inner">
+    <a class="blog-brand" href="/">
+      <span class="blog-brand-mark" aria-hidden="true">OS</span>
+      <span>OS's Blog</span>
     </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-    </div>
-  </div>
+    <nav class="blog-nav" aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/archives/">归档</a>
+      <a href="/tags/">标签</a>
+      <a href="/about/">关于</a>
+    </nav>
+    <div class="blog-theme-switcher" role="group" aria-label="页面外观">
+  <button type="button" data-blog-theme-set="light" aria-pressed="false">白天</button>
+  <button type="button" data-blog-theme-set="dark" aria-pressed="false">黑夜</button>
+  <button type="button" data-blog-theme-set="eye" aria-pressed="true">护眼</button>
 </div>
 
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/home/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">33</span></a>
-
-  </li>
-        <li class="menu-item menu-item-categories">
-
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">67</span></a>
-
-  </li>
-  </ul>
-</nav>
-
-
-
-
-</div>
-    </header>
+  </div>
+</header>
 
     
   <div class="back-to-top">
@@ -160,8 +120,8 @@
   </div>
 
 
-    <main class="main">
-      <div class="main-inner">
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="main-inner blog-wrap">
         <div class="content-wrap">
           
 
@@ -203,6 +163,10 @@
 
         </div>
       </header>
+        <details class="blog-mobile-toc">
+          <summary>文章目录</summary>
+          <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95%E5%92%8C%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4"><span class="nav-number">1.</span> <span class="nav-text">基本语法和常用命令</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E6%B1%87%E6%80%BB"><span class="nav-number">1.1.</span> <span class="nav-text">1.常用命令汇总</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%9B%9E%E6%98%BE"><span class="nav-number">1.2.</span> <span class="nav-text">2.回显</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#1-echo-off"><span class="nav-number">1.2.1.</span> <span class="nav-text">1.@echo off</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#2"><span class="nav-number">1.2.2.</span> <span class="nav-text">2.@</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%B3%A8%E9%87%8A"><span class="nav-number">1.3.</span> <span class="nav-text">3. 注释</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E5%91%BD%E4%BB%A4"><span class="nav-number">1.4.</span> <span class="nav-text">4. 命令</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E5%8F%98%E9%87%8F"><span class="nav-number">1.5.</span> <span class="nav-text">5. 变量</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-%E6%8E%A7%E5%88%B6%E6%B5%81"><span class="nav-number">1.6.</span> <span class="nav-text">6. 控制流</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-%E9%94%99%E8%AF%AF%E5%A4%84%E7%90%86"><span class="nav-number">1.7.</span> <span class="nav-text">7. 错误处理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#8-%E8%BE%93%E5%85%A5%E5%92%8C%E8%BE%93%E5%87%BA"><span class="nav-number">1.8.</span> <span class="nav-text">8. 输入和输出</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C"><span class="nav-number">1.9.</span> <span class="nav-text">9. 文件操作</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#10-%E6%9A%82%E5%81%9C"><span class="nav-number">1.10.</span> <span class="nav-text">10. 暂停</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#11-%E5%90%AF%E5%8A%A8%E5%A4%96%E9%83%A8%E7%A8%8B%E5%BA%8F"><span class="nav-number">1.11.</span> <span class="nav-text">11. 启动外部程序</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#12-%E9%80%80%E5%87%BA%E8%84%9A%E6%9C%AC"><span class="nav-number">1.12.</span> <span class="nav-text">12. 退出脚本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#13-%E6%89%B9%E9%87%8F%E5%A4%84%E7%90%86%E5%91%BD%E4%BB%A4%E8%BE%93%E5%87%BA"><span class="nav-number">1.13.</span> <span class="nav-text">13. 批量处理命令输出</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#14-%E4%BD%BF%E7%94%A8%E5%91%BD%E4%BB%A4%E8%A1%8C%E5%8F%82%E6%95%B0"><span class="nav-number">1.14.</span> <span class="nav-text">14. 使用命令行参数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#15-%E7%A4%BA%E4%BE%8B%EF%BC%9A%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8D%95%E7%9A%84-Batch-%E8%84%9A%E6%9C%AC"><span class="nav-number">1.15.</span> <span class="nav-text">15.示例：一个简单的 Batch 脚本</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%89%A7%E8%A1%8C-Batch-%E6%96%87%E4%BB%B6"><span class="nav-number">2.</span> <span class="nav-text">执行 Batch 文件</span></a></li></ol>
+        </details>
 
     
     
@@ -321,8 +285,8 @@
           <div class="post-tags">
               <a href="/tags/TD-TA/" rel="tag"># TD/TA</a>
               <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E6%9C%AC%E6%8A%80%E8%83%BD/" rel="tag"># 计算机基本技能</a>
-              <a href="/tags/bat/" rel="tag"># bat</a>
               <a href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/" rel="tag"># 命令行</a>
+              <a href="/tags/bat/" rel="tag"># bat</a>
               <a href="/tags/Windows/" rel="tag"># Windows</a>
           </div>
 
@@ -440,35 +404,21 @@
       </div>
     </main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 2023 – 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">OSkirito</span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+    <footer class="blog-footer">
+  <div class="blog-wrap blog-footer-inner">
+    <div>
+      <a class="blog-footer-brand" href="/">OS's Blog</a>
+      <p>© 2023–2026 OSkirito</p>
+    </div>
+    <div class="blog-footer-links">
+      <a target="_blank" rel="noopener" href="https://github.com/OSkirito">GitHub</a>
+      <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>
+      <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>
+      <a target="_blank" rel="noopener" href="https://theme-next.org/">NexT</a>
+    </div>
   </div>
+</footer>
 
-        
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
   </div>
 
   

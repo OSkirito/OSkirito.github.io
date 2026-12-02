@@ -81,6 +81,8 @@ NexT.utils.getAffixParam = function() {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  // The shared content layout uses CSS sticky positioning for the sidebar.
+  if (document.body.classList.contains('blog-content-pages')) return;
 
   Affix.init(document.querySelector('.sidebar-inner'), NexT.utils.getAffixParam());
 });

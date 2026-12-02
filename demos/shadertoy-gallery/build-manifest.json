@@ -12,8 +12,8 @@
   "files": [
     {
       "path": "app.js",
-      "size": 17607,
-      "sha256": "0cfcc85b668266e9cffb9028df67660c0435d7babe06d653ad6188a4975fb365"
+      "size": 17649,
+      "sha256": "5cf0793324d5a870d09a1c9eebff55ff1d824311e3e41e11f97f1acffc89fd36"
     },
     {
       "path": "examples/001/shader/fragment.glsl",
@@ -157,8 +157,8 @@
     },
     {
       "path": "index.html",
-      "size": 6413,
-      "sha256": "b144a3e7cae6323c83952c6dacaeba23d5ae4ddb05eb7945e85e4b05f6021efe"
+      "size": 7518,
+      "sha256": "eee576fff55fc71665d5c0689958a986bbae9b9f583175c698d1a73ab0f9980d"
     },
     {
       "path": "metadata.js",

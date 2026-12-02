@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+  <script src="/js/blog-theme.js"></script>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
 <meta name="theme-color" content="#222">
@@ -55,6 +56,9 @@
   };
 </script>
 
+  <link rel="stylesheet" href="/css/blog-theme.css">
+  <link rel="stylesheet" href="/css/blog-pages.css">
+  <link rel="stylesheet" href="/css/blog-content.css">
   <title>25-高级GLSL | OS's Blog</title>
   
 
@@ -88,73 +92,29 @@
 
 </head>
 
-<body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
-    <div class="headband"></div>
-
-    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏">
-      <span class="toggle-line toggle-line-first"></span>
-      <span class="toggle-line toggle-line-middle"></span>
-      <span class="toggle-line toggle-line-last"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <span class="logo-line-before"><i></i></span>
-      <h1 class="site-title">OS's Blog</h1>
-      <span class="logo-line-after"><i></i></span>
+<body class="blog-pages blog-content-pages" itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <a class="blog-skip" href="#main-content">跳到内容</a>
+<header class="blog-header">
+  <div class="blog-wrap blog-header-inner">
+    <a class="blog-brand" href="/">
+      <span class="blog-brand-mark" aria-hidden="true">OS</span>
+      <span>OS's Blog</span>
     </a>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger">
-    </div>
-  </div>
+    <nav class="blog-nav" aria-label="站点导航">
+      <a href="/">首页</a>
+      <a href="/archives/">归档</a>
+      <a href="/tags/">标签</a>
+      <a href="/about/">关于</a>
+    </nav>
+    <div class="blog-theme-switcher" role="group" aria-label="页面外观">
+  <button type="button" data-blog-theme-set="light" aria-pressed="false">白天</button>
+  <button type="button" data-blog-theme-set="dark" aria-pressed="false">黑夜</button>
+  <button type="button" data-blog-theme-set="eye" aria-pressed="true">护眼</button>
 </div>
 
-
-
-
-<nav class="site-nav">
-  <ul id="menu" class="main-menu menu">
-        <li class="menu-item menu-item-home">
-
-    <a href="/home/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a>
-
-  </li>
-        <li class="menu-item menu-item-about">
-
-    <a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a>
-
-  </li>
-        <li class="menu-item menu-item-tags">
-
-    <a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">33</span></a>
-
-  </li>
-        <li class="menu-item menu-item-categories">
-
-    <a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">0</span></a>
-
-  </li>
-        <li class="menu-item menu-item-archives">
-
-    <a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">67</span></a>
-
-  </li>
-  </ul>
-</nav>
-
-
-
-
-</div>
-    </header>
+  </div>
+</header>
 
     
   <div class="back-to-top">
@@ -163,8 +123,8 @@
   </div>
 
 
-    <main class="main">
-      <div class="main-inner">
+    <main class="main" id="main-content" tabindex="-1">
+      <div class="main-inner blog-wrap">
         <div class="content-wrap">
           
 
@@ -212,6 +172,10 @@
 
         </div>
       </header>
+        <details class="blog-mobile-toc">
+          <summary>文章目录</summary>
+          <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%AB%98%E7%BA%A7%E6%95%B0%E6%8D%AE"><span class="nav-number">1.</span> <span class="nav-text">高级数据</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#GLSL%E7%9A%84%E5%86%85%E5%BB%BA%E5%8F%98%E9%87%8F"><span class="nav-number">2.</span> <span class="nav-text">GLSL的内建变量</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%A1%B6%E7%82%B9%E7%9D%80%E8%89%B2%E5%99%A8%E5%8F%98%E9%87%8F"><span class="nav-number">2.1.</span> <span class="nav-text">顶点着色器变量</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#gl-PointSize"><span class="nav-number">2.1.1.</span> <span class="nav-text">gl_PointSize</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#gl-VertexID"><span class="nav-number">2.1.2.</span> <span class="nav-text">gl_VertexID</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%89%87%E6%AE%B5%E7%9D%80%E8%89%B2%E5%99%A8%E5%8F%98%E9%87%8F"><span class="nav-number">2.2.</span> <span class="nav-text">片段着色器变量</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#gl-FragCoord"><span class="nav-number">2.2.1.</span> <span class="nav-text">gl_FragCoord</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#gl-FrontFacing"><span class="nav-number">2.2.2.</span> <span class="nav-text">gl_FrontFacing</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#gl-FragDepth"><span class="nav-number">2.2.3.</span> <span class="nav-text">gl_FragDepth</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8E%A5%E5%8F%A3%E5%9D%97"><span class="nav-number">3.</span> <span class="nav-text">接口块</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Uniform%E7%BC%93%E5%86%B2%E5%AF%B9%E8%B1%A1"><span class="nav-number">4.</span> <span class="nav-text">Uniform缓冲对象</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Uniform%E5%9D%97%E5%B8%83%E5%B1%80"><span class="nav-number">4.1.</span> <span class="nav-text">Uniform块布局</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8Uniform%E7%BC%93%E5%86%B2"><span class="nav-number">4.2.</span> <span class="nav-text">使用Uniform缓冲</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BE%8B%E5%AD%90"><span class="nav-number">5.</span> <span class="nav-text">例子</span></a></li></ol>
+        </details>
 
     
     
@@ -579,35 +543,21 @@
       </div>
     </main>
 
-    <footer class="footer">
-      <div class="footer-inner">
-        
-
-        
-
-<div class="copyright">
-  
-  &copy; 2023 – 
-  <span itemprop="copyrightYear">2026</span>
-  <span class="with-love">
-    <i class="fa fa-heart"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">OSkirito</span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> & <a href="https://pisces.theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+    <footer class="blog-footer">
+  <div class="blog-wrap blog-footer-inner">
+    <div>
+      <a class="blog-footer-brand" href="/">OS's Blog</a>
+      <p>© 2023–2026 OSkirito</p>
+    </div>
+    <div class="blog-footer-links">
+      <a target="_blank" rel="noopener" href="https://github.com/OSkirito">GitHub</a>
+      <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans">CC BY-NC-SA 4.0</a>
+      <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>
+      <a target="_blank" rel="noopener" href="https://theme-next.org/">NexT</a>
+    </div>
   </div>
+</footer>
 
-        
-
-
-
-
-
-
-
-
-      </div>
-    </footer>
   </div>
 
   
